@@ -1,0 +1,4243 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Grand Carpet AI — Halı Desinatörü · v61.1</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --gold: #b8872e;
+  --gold2: #8e6820;
+  --gold-light: #e8c879;
+  --gold-glow: rgba(201, 169, 97, 0.45);
+  --teal: #14a37f;
+  --teal2: #0f7f62;
+  --text: #1e1b2e;
+  --text2: rgba(30, 27, 46, 0.72);
+  --text3: rgba(30, 27, 46, 0.48);
+  --glass: rgba(255, 255, 255, 0.55);
+  --glass-hover: rgba(255, 255, 255, 0.7);
+  --glass-strong: rgba(255, 255, 255, 0.65);
+  --border: rgba(255, 255, 255, 0.7);
+  --border-strong: rgba(30, 27, 46, 0.14);
+  --shadow-glass: 0 8px 32px rgba(120, 90, 180, 0.12), 0 2px 8px rgba(0,0,0,0.04), inset 0 1px 0 rgba(255,255,255,0.9);
+  --shadow-deep: 0 20px 60px rgba(120, 90, 180, 0.18), 0 4px 14px rgba(0,0,0,0.06);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-font-smoothing: antialiased; }
+
+html, body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Display', sans-serif;
+  color: var(--text);
+  min-height: 100vh;
+  overflow-x: hidden;
+  letter-spacing: -0.01em;
+}
+
+/* ── Ambient pastel mesh background ──────────────────────────── */
+body {
+  background:
+    radial-gradient(1100px 800px at 8% -5%, #ffd6a8 0%, transparent 55%),
+    radial-gradient(900px 700px at 100% 10%, #c9b8ff 0%, transparent 55%),
+    radial-gradient(1000px 900px at 90% 110%, #a7ecd3 0%, transparent 55%),
+    radial-gradient(800px 700px at 0% 90%, #ffc7e0 0%, transparent 55%),
+    linear-gradient(180deg, #fdf6ee 0%, #f7f1ff 50%, #eef9f4 100%);
+  background-attachment: fixed;
+  position: relative;
+}
+body::before {
+  content:"";
+  position: fixed; inset: 0;
+  background:
+    radial-gradient(180px 180px at var(--mx,50%) var(--my,30%), rgba(255, 100, 200, 0.55), transparent 65%),
+    radial-gradient(360px 360px at var(--mx,50%) var(--my,30%), rgba(140, 100, 255, 0.38), transparent 65%),
+    radial-gradient(560px 560px at var(--mx,50%) var(--my,30%), rgba(80, 180, 255, 0.22), transparent 70%);
+  pointer-events: none; z-index: 0;
+  mix-blend-mode: multiply;
+  will-change: background;
+}
+body::after {
+  content:"";
+  position: fixed; inset: 0;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.04 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  opacity: 0.4; pointer-events: none; z-index: 0; mix-blend-mode: soft-light;
+}
+
+/* ── HEADER ──────────────────────────────────────────────────── */
+#header {
+  position: sticky; top: 16px; z-index: 100;
+  margin: 16px 20px 0;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 12px 20px;
+  background: rgba(255, 255, 255, 0.55);
+  backdrop-filter: blur(30px) saturate(180%);
+  -webkit-backdrop-filter: blur(30px) saturate(180%);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  box-shadow: var(--shadow-glass);
+}
+
+.logo { display: flex; align-items: center; gap: 14px; }
+.logo-mark {
+  display: flex; flex-direction: column; line-height: 1; padding: 7px 11px;
+  background: linear-gradient(180deg, #1a1a1e, #0e0e12);
+  border: 1px solid rgba(0,0,0,0.4);
+  border-radius: 13px;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.18), inset 0 1px 0 rgba(255,255,255,0.08);
+}
+.logo-grand {
+  font-family: 'Playfair Display', serif; font-weight: 700;
+  font-size: 22px; color: #fff; letter-spacing: 0.5px;
+}
+.logo-sub { display: flex; align-items: center; gap: 7px; margin-top: 3px; }
+.logo-carpet {
+  font-size: 12px; color: rgba(255,255,255,0.55); font-weight: 400; letter-spacing: 2.2px;
+}
+.logo-ai {
+  font-size: 10px; font-weight: 700; color: #1a1209;
+  padding: 2px 7px;
+  background: linear-gradient(180deg, #f5d68a, #b9923f);
+  border-radius: 5px; letter-spacing: 0.8px;
+  box-shadow: 0 2px 6px rgba(201,169,97,0.55), inset 0 1px 0 rgba(255,255,255,0.4);
+}
+.logo-tag {
+  font-size: 11px; color: var(--text3);
+  padding-left: 14px; border-left: 1px solid var(--border-strong);
+  letter-spacing: 0.3px;
+}
+
+/* ── GLASS BUTTON (shared) ──────────────────────────────────── */
+.gbtn {
+  position: relative; display: inline-flex; align-items: center; justify-content: center;
+  gap: 8px; padding: 9px 18px;
+  font-family: inherit; font-size: 13px; font-weight: 500;
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.6);
+  backdrop-filter: blur(22px) saturate(180%);
+  -webkit-backdrop-filter: blur(22px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+  box-shadow:
+    0 4px 14px rgba(120,90,180,0.12),
+    inset 0 1px 0 rgba(255,255,255,1),
+    0 0 0 1px rgba(30,27,46,0.06);
+  overflow: hidden;
+  letter-spacing: -0.01em;
+}
+.gbtn::before {
+  content:""; position: absolute; inset: 0; border-radius: inherit;
+  background: linear-gradient(180deg, rgba(255,255,255,0.8), rgba(255,255,255,0) 55%);
+  pointer-events: none;
+}
+.gbtn:hover {
+  transform: translateY(-1px);
+  background: rgba(255, 255, 255, 0.8);
+  box-shadow:
+    0 10px 26px rgba(120,90,180,0.18),
+    inset 0 1px 0 rgba(255,255,255,1),
+    0 0 0 1px rgba(184,135,46,0.22);
+}
+.gbtn:active { transform: translateY(0); }
+.gbtn:disabled { opacity: 0.4; cursor: not-allowed; transform: none; }
+.gbtn-sm { padding: 6px 12px; font-size: 12px; border-radius: 10px; }
+
+.gbtn-primary {
+  background: linear-gradient(180deg, #f0c976 0%, #c99a3a 100%);
+  border-color: rgba(255,255,255,0.65);
+  color: #3a2a0a; font-weight: 600;
+  box-shadow:
+    0 6px 18px rgba(201,154,58,0.4),
+    inset 0 1px 0 rgba(255,255,255,0.7),
+    inset 0 -2px 6px rgba(150,100,20,0.2);
+}
+.gbtn-primary:hover {
+  background: linear-gradient(180deg, #f5d68a 0%, #d4a84a 100%);
+  box-shadow:
+    0 10px 28px rgba(201,154,58,0.55),
+    inset 0 1px 0 rgba(255,255,255,0.85);
+}
+
+.gbtn-teal {
+  background: linear-gradient(180deg, #4fd9b3 0%, #14a37f 100%);
+  border-color: rgba(255,255,255,0.65);
+  color: #042418; font-weight: 600;
+  box-shadow: 0 6px 18px rgba(20,163,127,0.4), inset 0 1px 0 rgba(255,255,255,0.5);
+}
+.gbtn-teal:hover {
+  background: linear-gradient(180deg, #6bebc7 0%, #22b78e 100%);
+  box-shadow: 0 10px 28px rgba(20,163,127,0.55), inset 0 1px 0 rgba(255,255,255,0.7);
+}
+
+.gbtn-next {
+  padding: 12px 22px; font-size: 14px; border-radius: 14px;
+  margin-top: 18px;
+}
+
+/* ── STEP NAV ───────────────────────────────────────────────── */
+#steps {
+  margin: 16px 20px 0;
+  padding: 8px;
+  display: flex; align-items: center;
+  background: rgba(255,255,255,0.5);
+  backdrop-filter: blur(30px) saturate(180%);
+  -webkit-backdrop-filter: blur(30px) saturate(180%);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  box-shadow: var(--shadow-glass);
+  overflow-x: auto;
+}
+.step {
+  display: flex; align-items: center; gap: 10px;
+  padding: 10px 16px;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  user-select: none; white-space: nowrap;
+  opacity: 0.5; pointer-events: none;
+  color: var(--text2);
+}
+.step.done { opacity: 1; pointer-events: auto; }
+.step.active {
+  opacity: 1; pointer-events: auto;
+  background: rgba(255,255,255,0.8);
+  box-shadow: inset 0 0 0 1px rgba(184,135,46,0.35), 0 4px 12px rgba(184,135,46,0.18);
+}
+.step:hover.done:not(.active) { background: rgba(255,255,255,0.4); }
+
+.step-num {
+  width: 24px; height: 24px; border-radius: 8px;
+  background: rgba(30,27,46,0.06); border: 1px solid rgba(30,27,46,0.08);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 11px; font-weight: 700; color: var(--text3); flex-shrink: 0;
+  transition: all 0.2s;
+}
+.step.active .step-num {
+  background: linear-gradient(180deg, #f0c976, #c99a3a);
+  border-color: rgba(255,255,255,0.5); color: #3a2a0a;
+  box-shadow: 0 3px 10px rgba(201,154,58,0.5);
+}
+.step.done .step-num {
+  background: linear-gradient(180deg, #4fd9b3, #14a37f);
+  border-color: rgba(255,255,255,0.5); color: #042418;
+  box-shadow: 0 3px 10px rgba(20,163,127,0.4);
+}
+.step-label { font-size: 13px; font-weight: 500; }
+.step-arrow { color: var(--text3); font-size: 16px; padding: 0 2px; }
+.step-hint {
+  font-size: 10px; background: rgba(30,27,46,0.05); border: 1px solid rgba(30,27,46,0.08);
+  color: var(--text3); padding: 2px 7px; border-radius: 8px; font-weight: 400;
+}
+
+/* ── PANELS ─────────────────────────────────────────────────── */
+.panel { display: none; padding: 24px 20px 60px; position: relative; z-index: 1; }
+.panel.active { display: block; }
+
+/* ── CARD (glass) ───────────────────────────────────────────── */
+.card {
+  background: rgba(255, 255, 255, 0.55);
+  backdrop-filter: blur(30px) saturate(180%);
+  -webkit-backdrop-filter: blur(30px) saturate(180%);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 20px 22px;
+  box-shadow: var(--shadow-glass);
+  position: relative; overflow: hidden;
+}
+.card::before {
+  content:""; position: absolute; inset: 0 0 auto 0; height: 50%;
+  background: linear-gradient(180deg, rgba(255,255,255,0.5), transparent);
+  pointer-events: none;
+}
+.card-title {
+  font-size: 10px; font-weight: 700; letter-spacing: 1.6px; text-transform: uppercase;
+  color: var(--gold); margin-bottom: 16px;
+  display: flex; align-items: center; gap: 8px;
+}
+.card-title::before {
+  content:""; width: 5px; height: 5px; border-radius: 50%;
+  background: var(--gold); box-shadow: 0 0 10px var(--gold-glow);
+}
+
+/* ── UPLOAD ZONE ────────────────────────────────────────────── */
+#upload-zone {
+  background: rgba(255, 255, 255, 0.45);
+  backdrop-filter: blur(30px) saturate(180%);
+  -webkit-backdrop-filter: blur(30px) saturate(180%);
+  border: 1.8px dashed rgba(184,135,46,0.35);
+  border-radius: 24px;
+  padding: 64px 24px; text-align: center; cursor: pointer;
+  transition: all 0.25s ease;
+  max-width: 640px; margin: 40px auto 0;
+  box-shadow: var(--shadow-deep);
+}
+#upload-zone:hover, #upload-zone.drag {
+  border-color: var(--gold);
+  background: rgba(255,255,255,0.7);
+  transform: translateY(-2px);
+  box-shadow: 0 30px 80px rgba(184,135,46,0.22), 0 0 0 1px rgba(184,135,46,0.35);
+}
+#upload-zone p { color: var(--text); font-size: 15px; margin-bottom: 8px; font-weight: 500; }
+#upload-zone small { color: var(--text3); font-size: 12px; }
+#file-input { display: none; }
+.upload-icon-wrap {
+  width: 66px; height: 66px; border-radius: 20px; margin: 0 auto 18px;
+  background: linear-gradient(180deg, rgba(240,201,118,0.4), rgba(201,154,58,0.15));
+  border: 1px solid rgba(184,135,46,0.3);
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.7), 0 4px 14px rgba(184,135,46,0.2);
+}
+
+/* ── LAYOUT ─────────────────────────────────────────────────── */
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.three-col { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; }
+@media(max-width:860px){ .two-col,.three-col { grid-template-columns: 1fr; } }
+
+/* ── FORM ───────────────────────────────────────────────────── */
+label { font-size: 12px; color: var(--text2); display: block; margin-bottom: 6px; letter-spacing: -0.005em; font-weight: 500; }
+input[type=number], select {
+  width: 100%; padding: 10px 12px; font-size: 13px; font-family: inherit;
+  background: rgba(255,255,255,0.7); color: var(--text);
+  border: 1px solid rgba(30,27,46,0.1); border-radius: 10px; outline: none;
+  transition: all 0.2s; font-weight: 500;
+  box-shadow: inset 0 1px 2px rgba(0,0,0,0.03);
+}
+input[type=number]:focus, select:focus {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px rgba(201,154,58,0.18), inset 0 1px 2px rgba(0,0,0,0.03);
+  background: rgba(255,255,255,0.95);
+}
+input[type=range] {
+  width: 100%; height: 5px; appearance: none;
+  background: rgba(30,27,46,0.1); border: none; border-radius: 3px;
+  cursor: pointer; padding: 0; outline: none;
+}
+input[type=range]::-webkit-slider-thumb {
+  appearance: none; width: 18px; height: 18px; border-radius: 50%;
+  background: linear-gradient(180deg, #f0c976, #b9923f);
+  cursor: pointer; border: 2px solid #fff;
+  box-shadow: 0 2px 10px rgba(184,135,46,0.55);
+}
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; }
+.slider-row { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+.slider-row > label { min-width: 110px; font-size: 12px; margin: 0; }
+.sv {
+  min-width: 38px; font-size: 12px; font-weight: 600; text-align: center;
+  color: #3a2a0a; background: linear-gradient(180deg, rgba(240,201,118,0.4), rgba(201,154,58,0.2));
+  border: 1px solid rgba(184,135,46,0.3);
+  padding: 3px 8px; border-radius: 7px;
+}
+
+/* ── CANVAS WRAP ────────────────────────────────────────────── */
+.canvas-wrap {
+  background: rgba(255,255,255,0.4);
+  border: 1px solid var(--border);
+  border-radius: 16px; overflow: hidden;
+  display: flex; align-items: center; justify-content: center;
+  min-height: 180px; position: relative;
+  box-shadow: inset 0 2px 10px rgba(120,90,180,0.08), 0 4px 14px rgba(120,90,180,0.06);
+}
+.canvas-wrap canvas { display: block; max-width: 100%; max-height: 100%; width: auto; height: auto; }
+.canvas-label {
+  position: absolute; top: 10px; left: 12px;
+  font-size: 10px; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase;
+  color: var(--text);
+  background: rgba(255,255,255,0.8); backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  padding: 4px 10px; border-radius: 8px;
+  border: 1px solid var(--border); z-index: 5;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+}
+.canvas-ph {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  height: 200px; color: var(--text3); font-size: 13px; gap: 8px; padding: 20px; text-align: center;
+}
+
+/* ── STAT BOX ───────────────────────────────────────────────── */
+.stat-box {
+  background: rgba(255,255,255,0.55);
+  border: 1px solid var(--border);
+  border-radius: 14px; padding: 14px; text-align: center;
+  backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.9), 0 2px 8px rgba(120,90,180,0.06);
+}
+.stat-box .val {
+  font-size: 22px; font-weight: 700;
+  background: linear-gradient(180deg, #b9923f, #8e6820);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  letter-spacing: -0.02em;
+}
+.stat-box .lbl { font-size: 11px; color: var(--text3); margin-top: 3px; letter-spacing: 0.3px; font-weight: 500; }
+
+/* ── FORMULA ────────────────────────────────────────────────── */
+.formula {
+  background: rgba(184,135,46,0.06);
+  border: 1px solid rgba(184,135,46,0.2);
+  border-radius: 12px; padding: 14px 16px;
+  font-size: 13px; color: var(--text2); line-height: 2;
+  border-left: 3px solid var(--gold); margin-bottom: 14px;
+}
+.formula strong { color: var(--gold2); font-weight: 600; }
+
+/* ── COLOR LIST ─────────────────────────────────────────────── */
+#color-list { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.color-item {
+  display: flex; align-items: center; gap: 8px;
+  background: rgba(255,255,255,0.6);
+  border: 1px solid var(--border);
+  border-radius: 10px; padding: 6px 11px; cursor: pointer;
+  transition: all 0.2s;
+  box-shadow: 0 2px 6px rgba(120,90,180,0.06);
+}
+.color-item:hover {
+  border-color: var(--gold);
+  background: rgba(255,255,255,0.85);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 14px rgba(184,135,46,0.22);
+}
+.color-dot {
+  width: 22px; height: 22px; border-radius: 7px; flex-shrink: 0;
+  border: 1px solid rgba(30,27,46,0.12);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.3), 0 2px 5px rgba(0,0,0,0.15);
+}
+.color-hex { font-size: 12px; color: var(--text); font-family: 'SF Mono', Menlo, monospace; font-weight: 600; }
+.color-pct { font-size: 11px; color: var(--text3); font-weight: 500; }
+.copy-tag {
+  font-size: 9px; background: var(--gold); color: #fff;
+  padding: 2px 7px; border-radius: 5px; font-weight: 700;
+  opacity: 0; transition: opacity 0.15s; letter-spacing: 0.5px;
+}
+.color-item:hover .copy-tag { opacity: 1; }
+
+/* ── STEP BANNER ────────────────────────────────────────────── */
+.step-banner {
+  display: flex; align-items: center; gap: 12px;
+  background: rgba(255,255,255,0.55);
+  backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--border);
+  border-radius: 16px; padding: 12px 16px; margin-bottom: 22px;
+  font-size: 13px; color: var(--text2);
+  box-shadow: var(--shadow-glass);
+}
+.step-banner .badge {
+  background: linear-gradient(180deg, #f0c976, #b9923f);
+  color: #3a2a0a; font-size: 11px; font-weight: 700;
+  padding: 3px 10px; border-radius: 999px; white-space: nowrap;
+  box-shadow: 0 2px 8px rgba(184,135,46,0.4);
+}
+.step-banner strong { color: var(--gold2); font-weight: 600; }
+
+/* ── LOCK BOX ──────────────────────────────────────────────── */
+#lock-box {
+  width: 20px; height: 20px;
+  border: 1.5px solid var(--border-strong); border-radius: 6px;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer; transition: all 0.2s; flex-shrink: 0;
+  background: rgba(255,255,255,0.5);
+}
+
+/* ── ZOOM VIEWER ───────────────────────────────────────────── */
+#cv-orig, #cv-proc { will-change: transform; }
+
+.viewer-vp {
+  width: 100%; height: 460px;
+  background: rgba(255,255,255,0.4);
+  border: 1px solid var(--border);
+  border-radius: 16px; overflow: hidden; position: relative; cursor: grab;
+  box-shadow: inset 0 2px 10px rgba(120,90,180,0.08), 0 4px 14px rgba(120,90,180,0.06);
+}
+
+/* ── HEAT ──────────────────────────────────────────────────── */
+#heat-legend { display: flex; align-items: center; gap: 10px; margin-top: 14px; }
+#heat-legend span { font-size: 11px; color: var(--text3); white-space: nowrap; font-weight: 500; }
+#heat-grad {
+  flex: 1; height: 14px; border-radius: 7px;
+  background: linear-gradient(to right,#042C53,#1D9E75,#EF9F27,#E24B4A,#ffffff);
+  border: 1px solid var(--border); box-shadow: inset 0 1px 2px rgba(0,0,0,0.15);
+}
+
+/* ── TOAST ─────────────────────────────────────────────────── */
+#toast {
+  position: fixed; bottom: 28px; left: 50%; transform: translateX(-50%) translateY(20px);
+  background: rgba(255,255,255,0.85);
+  backdrop-filter: blur(30px) saturate(180%);
+  -webkit-backdrop-filter: blur(30px) saturate(180%);
+  border: 1px solid var(--border);
+  color: var(--text);
+  padding: 10px 20px; border-radius: 14px; font-size: 13px; font-weight: 500;
+  opacity: 0; pointer-events: none; transition: all 0.3s cubic-bezier(0.2,0.8,0.2,1); z-index: 9999;
+  box-shadow: var(--shadow-deep);
+}
+#toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+/* ── ACCENT DIVIDER ────────────────────────────────────────── */
+.accent-divider {
+  height: 1px; margin: 26px 0;
+  background: linear-gradient(90deg, transparent, rgba(30,27,46,0.14), transparent);
+}
+
+/* ── TIP BOX ───────────────────────────────────────────────── */
+.tip-box {
+  padding: 10px 14px;
+  background: rgba(20,163,127,0.08);
+  border: 1px solid rgba(20,163,127,0.2);
+  border-left: 3px solid var(--teal);
+  border-radius: 12px; margin-bottom: 14px;
+}
+.tip-box p { font-size: 12px; color: var(--text2); line-height: 1.6; }
+.tip-box strong { color: var(--teal2); font-weight: 600; }
+
+/* ── PRESET CHIPS ──────────────────────────────────────────── */
+.preset-row { display: flex; flex-wrap: wrap; gap: 6px; }
+.preset-chip {
+  padding: 6px 13px; font-size: 12px; font-weight: 500;
+  background: rgba(255,255,255,0.6); color: var(--text2);
+  border: 1px solid var(--border); border-radius: 999px;
+  cursor: pointer; transition: all 0.2s; font-family: inherit;
+  box-shadow: 0 2px 4px rgba(120,90,180,0.06);
+}
+.preset-chip:hover {
+  background: rgba(240,201,118,0.35);
+  border-color: var(--gold); color: var(--text);
+  transform: translateY(-1px);
+}
+
+/* Headline */
+.headline {
+  text-align: center; margin-bottom: 8px;
+  font-family: 'Playfair Display', serif; font-weight: 500;
+  font-size: 34px; letter-spacing: -0.01em;
+  background: linear-gradient(180deg, #1e1b2e, #4a4560);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.subline {
+  text-align: center; color: var(--text3); font-size: 14px;
+  margin-bottom: 28px; letter-spacing: 0.2px;
+}
+
+/* ── FIXED PALETTE MODE (NEW) ──────────────────────────────── */
+.fp-card {
+  border-left: 3px solid var(--teal);
+}
+.fp-card .card-title { color: var(--teal2); }
+.fp-card .card-title::before { background: var(--teal); box-shadow: 0 0 10px rgba(20,163,127,0.5); }
+
+#fixed-palette-list { display: flex; flex-wrap: wrap; gap: 8px; }
+.fp-item {
+  display: flex; align-items: center; gap: 6px;
+  background: rgba(255,255,255,0.7);
+  border: 1px solid var(--border);
+  border-radius: 10px; padding: 5px 8px;
+  box-shadow: 0 2px 6px rgba(120,90,180,0.06);
+  transition: all 0.15s;
+}
+.fp-item:hover { border-color: var(--teal); transform: translateY(-1px); }
+.fp-dot {
+  width: 22px; height: 22px; border-radius: 7px; flex-shrink: 0;
+  border: 1px solid rgba(30,27,46,0.12); cursor: pointer;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.3), 0 2px 5px rgba(0,0,0,0.15);
+  transition: transform 0.15s;
+}
+.fp-dot:hover { transform: scale(1.1); }
+.fp-hex {
+  width: 78px; font-family: 'SF Mono', Menlo, monospace;
+  font-size: 12px; padding: 3px 6px;
+  border: 1px solid rgba(30,27,46,0.1); border-radius: 6px;
+  background: rgba(255,255,255,0.7); color: var(--text);
+  font-weight: 600; outline: none;
+  transition: all 0.15s;
+}
+.fp-hex:focus { border-color: var(--teal); box-shadow: 0 0 0 2px rgba(20,163,127,0.2); }
+.fp-del {
+  background: rgba(226,75,74,0.12); color: #c33;
+  border: 1px solid rgba(226,75,74,0.3);
+  border-radius: 6px; width: 22px; height: 22px;
+  cursor: pointer; font-size: 14px; font-weight: 700;
+  line-height: 1; padding: 0;
+  display: flex; align-items: center; justify-content: center;
+  transition: all 0.15s;
+}
+.fp-del:hover { background: rgba(226,75,74,0.25); transform: scale(1.05); }
+
+.fp-empty {
+  color: var(--text3); font-size: 13px;
+  padding: 14px; text-align: center; width: 100%;
+  background: rgba(255,255,255,0.3); border-radius: 10px;
+  border: 1px dashed var(--border-strong);
+}
+
+/* ── RESCALER (Bağımsız Araç) ──────────────────────────────── */
+#rescaler-bar {
+  margin: 14px 20px 0;
+  padding: 12px 18px;
+  display: flex; align-items: center; justify-content: space-between;
+  background: linear-gradient(180deg, rgba(20,163,127,0.12), rgba(20,163,127,0.06));
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border: 1px solid rgba(20,163,127,0.3);
+  border-radius: 16px;
+  cursor: pointer;
+  transition: all 0.2s;
+  box-shadow: 0 4px 14px rgba(20,163,127,0.12);
+  position: relative; z-index: 10;
+}
+#rescaler-bar:hover {
+  background: linear-gradient(180deg, rgba(20,163,127,0.18), rgba(20,163,127,0.1));
+  transform: translateY(-1px);
+  box-shadow: 0 8px 22px rgba(20,163,127,0.2);
+}
+.rs-bar-left { display: flex; align-items: center; gap: 12px; }
+.rs-icon {
+  width: 34px; height: 34px; border-radius: 10px;
+  background: linear-gradient(180deg, #4fd9b3, #14a37f);
+  color: #042418;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 3px 10px rgba(20,163,127,0.4), inset 0 1px 0 rgba(255,255,255,0.5);
+  flex-shrink: 0;
+}
+.rs-bar-title {
+  font-size: 14px; font-weight: 600; color: var(--teal2);
+  letter-spacing: -0.01em;
+}
+.rs-bar-sub {
+  font-size: 11.5px; color: var(--text3); margin-top: 2px;
+}
+.rs-bar-chevron {
+  color: var(--teal2);
+  width: 28px; height: 28px;
+  border-radius: 8px;
+  background: rgba(255,255,255,0.5);
+  display: flex; align-items: center; justify-content: center;
+  transition: all 0.2s;
+}
+#rescaler-bar.open .rs-bar-chevron { background: rgba(20,163,127,0.25); }
+#rescaler-bar.open #rs-chev { transform: rotate(180deg); }
+
+#rescaler-panel {
+  margin: 10px 20px 0;
+  position: relative; z-index: 5;
+  animation: rsSlideDown 0.3s cubic-bezier(0.2,0.8,0.2,1);
+}
+@keyframes rsSlideDown {
+  from { opacity: 0; transform: translateY(-8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.rs-card {
+  background: rgba(255,255,255,0.6);
+  backdrop-filter: blur(30px) saturate(180%);
+  -webkit-backdrop-filter: blur(30px) saturate(180%);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--teal);
+  border-radius: 18px;
+  padding: 20px;
+  box-shadow: var(--shadow-glass);
+}
+.rs-tip {
+  padding: 12px 14px;
+  background: rgba(20,163,127,0.08);
+  border: 1px solid rgba(20,163,127,0.18);
+  border-radius: 12px;
+  font-size: 12.5px; color: var(--text2); line-height: 1.7;
+  margin-bottom: 16px;
+}
+.rs-tip strong { color: var(--teal2); font-weight: 600; }
+
+.rs-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+@media (max-width: 860px) { .rs-grid { grid-template-columns: 1fr; } }
+
+#rs-upload {
+  background: rgba(255,255,255,0.5);
+  border: 1.6px dashed rgba(20,163,127,0.4);
+  border-radius: 16px;
+  padding: 28px 18px; text-align: center; cursor: pointer;
+  transition: all 0.2s;
+}
+#rs-upload:hover, #rs-upload.drag {
+  background: rgba(20,163,127,0.1);
+  border-color: var(--teal);
+  transform: translateY(-1px);
+}
+#rs-upload p { margin: 10px 0 4px; font-size: 13px; font-weight: 500; color: var(--text); }
+#rs-upload small { color: var(--text3); font-size: 11.5px; }
+
+.rs-stats {
+  display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 8px;
+}
+.rs-stats .stat-box { padding: 10px 6px; }
+.rs-stats .stat-box .val { font-size: 16px; }
+.rs-stats .stat-box .lbl { font-size: 10px; }
+
+.rs-card-inner {
+  background: rgba(255,255,255,0.4);
+  border: 1px solid var(--border);
+  border-radius: 14px; padding: 16px;
+}
+
+.rs-mode-btn {
+  flex: 1; padding: 8px 12px; font-size: 12px; font-weight: 500;
+  font-family: inherit;
+  background: rgba(255,255,255,0.5);
+  border: 1px solid var(--border); border-radius: 10px;
+  color: var(--text2); cursor: pointer; transition: all 0.15s;
+}
+.rs-mode-btn:hover { background: rgba(255,255,255,0.8); }
+.rs-mode-btn.active {
+  background: linear-gradient(180deg, #4fd9b3, #14a37f);
+  color: #042418; font-weight: 600;
+  border-color: rgba(255,255,255,0.5);
+  box-shadow: 0 3px 10px rgba(20,163,127,0.35);
+}
+
+.rs-calc-preview {
+  padding: 8px 12px; background: rgba(20,163,127,0.08);
+  border: 1px solid rgba(20,163,127,0.2);
+  border-left: 3px solid var(--teal);
+  border-radius: 8px; font-size: 12px; color: var(--text2);
+  margin-bottom: 10px;
+}
+.rs-calc-preview strong { color: var(--teal2); font-weight: 600; }
+
+.rs-preview-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 14px;
+}
+@media (max-width: 860px) { .rs-preview-grid { grid-template-columns: 1fr; } }
+
+.rs-smooth-box {
+  margin-top: 12px; padding: 12px 14px;
+  background: rgba(20,163,127,0.06);
+  border: 1px solid rgba(20,163,127,0.18);
+  border-left: 3px solid var(--teal);
+  border-radius: 10px;
+}
+
+.rs-algo-box {
+  margin-top: 12px; padding: 12px 14px;
+  background: rgba(184,135,46,0.07);
+  border: 1px solid rgba(184,135,46,0.22);
+  border-left: 3px solid var(--gold);
+  border-radius: 10px;
+  display: flex; flex-direction: column; gap: 6px;
+}
+.rs-algo-title {
+  font-size: 11px; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase;
+  color: var(--gold2); margin-bottom: 4px;
+}
+.rs-algo-tag {
+  display: inline-block; font-size: 9px; font-weight: 700;
+  padding: 1px 6px; margin-left: 4px;
+  background: linear-gradient(180deg, #f0c976, #b9923f);
+  color: #3a2a0a; border-radius: 4px; letter-spacing: 0.5px;
+  vertical-align: middle;
+}
+
+/* PİKSEL DEDEKTİFİ */
+#rs-detective {
+  background: rgba(255,255,255,0.6);
+  backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--border);
+  border-left: 3px solid #f0a73a;
+  border-radius: 14px;
+  padding: 18px;
+  box-shadow: var(--shadow-glass);
+}
+.rs-detective-header {
+  display: flex; justify-content: space-between; align-items: flex-start;
+  gap: 14px; margin-bottom: 14px;
+}
+.rs-det-title {
+  font-size: 15px; font-weight: 600; color: #8e6820;
+  letter-spacing: -0.01em; margin-bottom: 3px;
+}
+.rs-det-sub {
+  font-size: 12px; color: var(--text3); line-height: 1.6;
+  max-width: 560px;
+}
+.rs-det-sub strong { color: #8e6820; }
+.rs-det-stats {
+  padding: 10px 14px;
+  background: rgba(240,167,58,0.08);
+  border: 1px solid rgba(240,167,58,0.2);
+  border-radius: 10px;
+  font-size: 13px; color: var(--text); font-weight: 500;
+  margin-bottom: 12px;
+}
+.rs-det-actions {
+  display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px;
+}
+.rs-det-canvas-wrap {
+  background: rgba(255,255,255,0.5);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 10px;
+  text-align: center;
+  max-height: 420px; overflow: auto;
+}
+.rs-det-review {
+  margin-top: 14px;
+  padding: 14px;
+  background: rgba(255,255,255,0.5);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+.rs-det-zoom-grid {
+  display: grid; grid-template-columns: auto 1fr; gap: 18px; align-items: center;
+}
+.rs-det-zoom-title {
+  font-size: 11px; color: var(--text3); font-weight: 600;
+  letter-spacing: 0.5px; margin-bottom: 6px;
+}
+.rs-det-review-info {
+  display: flex; flex-direction: column; gap: 10px;
+}
+#rs-det-current {
+  font-size: 14px; font-weight: 600; color: var(--text);
+}
+.rs-det-color-row {
+  display: flex; align-items: center; gap: 8px;
+  font-size: 12px; color: var(--text2);
+}
+.rs-det-color-swatch {
+  width: 22px; height: 22px; border-radius: 5px;
+  border: 1px solid rgba(30,27,46,0.15);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.3);
+}
+.rs-det-review-buttons {
+  display: flex; gap: 6px; flex-wrap: wrap; margin-top: 4px;
+}
+.rs-check-row {
+  display: flex; gap: 10px; align-items: flex-start; cursor: pointer; margin: 0;
+}
+.rs-check-row input[type=checkbox] {
+  width: 16px; height: 16px; margin-top: 2px; cursor: pointer; flex-shrink: 0;
+  accent-color: var(--teal);
+}
+.rs-check-label {
+  display: flex; flex-direction: column; gap: 3px;
+}
+.rs-check-label strong {
+  font-size: 13px; color: var(--teal2); font-weight: 600;
+}
+.rs-check-label small {
+  font-size: 11.5px; color: var(--text3); line-height: 1.5;
+}
+.rs-smooth-sub {
+  margin-top: 10px; padding-top: 10px;
+  border-top: 1px dashed rgba(20,163,127,0.2);
+  display: flex; flex-direction: column; gap: 6px;
+}
+.rs-smooth-sub.disabled { opacity: 0.4; pointer-events: none; }
+.rs-radio-row {
+  display: flex; align-items: center; gap: 8px; cursor: pointer; margin: 0;
+  font-size: 12px; color: var(--text2);
+}
+.rs-radio-row input[type=radio] {
+  width: 14px; height: 14px; cursor: pointer; accent-color: var(--teal);
+}
+</style>
+</head>
+<body>
+
+<!-- ── HEADER ───────────────────────────────────────────────── -->
+<div id="header">
+  <div class="logo">
+    <div class="logo-mark">
+      <span class="logo-grand">Grand</span>
+      <div class="logo-sub">
+        <span class="logo-carpet">CARPET</span>
+        <span class="logo-ai">AI</span>
+      </div>
+    </div>
+    <span class="logo-tag">Halı Desinatörü · Dijital Desen Hazırlama · v61.1</span>
+  </div>
+  <button class="gbtn gbtn-sm" onclick="document.getElementById('file-input').click()">
+    <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    Yeni Görsel
+  </button>
+  <input type="file" id="file-input" accept="image/*,.bmp">
+</div>
+
+<!-- ══════════════════════════════════════════════════════════ -->
+<!-- ÖLÇEKLENDİRİCİ (Bağımsız Araç — Ana akıştan ayrıdır)         -->
+<!-- ══════════════════════════════════════════════════════════ -->
+<div id="rescaler-bar" onclick="toggleRescaler()">
+  <div class="rs-bar-left">
+    <div class="rs-icon">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+        <path d="M2 2h5v5H2zM9 9h5v5H9z" stroke="currentColor" stroke-width="1.5" fill="none"/>
+        <path d="M7 4l4 4M11 4H7v4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" fill="none"/>
+      </svg>
+    </div>
+    <div>
+      <div class="rs-bar-title">Karton Ölçeklendirici</div>
+      <div class="rs-bar-sub">Hazır BMP/PNG kartonu farklı ebata çevir — renk paletini bozmadan</div>
+    </div>
+  </div>
+  <div class="rs-bar-chevron">
+    <svg id="rs-chev" width="14" height="14" viewBox="0 0 16 16" fill="none" style="transition:transform 0.25s;">
+      <path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    </svg>
+  </div>
+</div>
+
+<div id="rescaler-panel" style="display:none;">
+  <div class="rs-card">
+    <div class="rs-tip">
+      <strong>Nedir?</strong> Desinatörün elle çizdiği hazır bir karton dosyasını (BMP/PNG) farklı bir ebata çevirmek için kullanılır. Ana Nano Banana akışından <strong>bağımsız</strong> bir araçtır — renk indirgemesi yapmaz, sadece <strong>mevcut renk paletini koruyarak</strong> görseli yeniden boyutlandırır. "Mode-filter" algoritmasıyla çalışır: her çıktı pikseli için kaynaktaki ilgili alanın <strong>en baskın rengini</strong> seçer, böylece ince damar/çizgi detayları kopmaz, yeni ara renk sızmaz.
+    </div>
+
+    <div class="rs-grid">
+      <!-- Sol: Yükle & Bilgi -->
+      <div>
+        <div id="rs-upload" onclick="document.getElementById('rs-file').click()">
+          <svg width="28" height="28" viewBox="0 0 32 32" fill="none">
+            <rect x="3" y="7" width="26" height="20" rx="3" stroke="#14a37f" stroke-width="1.6"/>
+            <path d="M16 1v10M12 5l4-4 4 4" stroke="#14a37f" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <p>Karton dosyasını yükleyin</p>
+          <small>BMP · PNG · JPG — desinatör çıktısı</small>
+        </div>
+        <input type="file" id="rs-file" accept="image/*,.bmp" style="display:none;">
+
+        <div id="rs-info" style="display:none;margin-top:14px;">
+          <div class="rs-stats">
+            <div class="stat-box"><div class="val" id="rs-sw">—</div><div class="lbl">Kaynak Genişlik</div></div>
+            <div class="stat-box"><div class="val" id="rs-sh">—</div><div class="lbl">Kaynak Yükseklik</div></div>
+            <div class="stat-box"><div class="val" id="rs-sc">—</div><div class="lbl">Palet Renk</div></div>
+            <div class="stat-box"><div class="val" id="rs-sr">—</div><div class="lbl">En/Boy</div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sağ: Hedef Ebat & Çıktı -->
+      <div>
+        <div class="rs-card-inner">
+          <div class="card-title" style="color:var(--teal2);">Hedef Ebat</div>
+
+          <div style="display:flex;gap:8px;margin-bottom:12px;">
+            <button class="rs-mode-btn active" id="rs-mode-px" onclick="rsSetMode('px')">Piksel Olarak</button>
+            <button class="rs-mode-btn" id="rs-mode-cm" onclick="rsSetMode('cm')">cm + Tarak/Atkı</button>
+          </div>
+
+          <!-- Piksel modu -->
+          <div id="rs-form-px">
+            <div class="form-row">
+              <div><label>Hedef Genişlik (px)</label><input type="number" id="rs-tw" min="10" max="10000" value="854"></div>
+              <div><label>Hedef Yükseklik (px)</label><input type="number" id="rs-th" min="10" max="10000" value="1520"></div>
+            </div>
+            <label style="display:flex;align-items:center;gap:8px;font-size:12px;cursor:pointer;margin-bottom:10px;">
+              <input type="checkbox" id="rs-lock" style="width:14px;height:14px;cursor:pointer;">
+              En/boy oranını kilitle (kaynak orana göre)
+            </label>
+          </div>
+
+          <!-- cm modu -->
+          <div id="rs-form-cm" style="display:none;">
+            <div class="form-row">
+              <div><label>Halı Eni (cm)</label><input type="number" id="rs-en" value="80" min="1"></div>
+              <div><label>Halı Boyu (cm)</label><input type="number" id="rs-boy" value="150" min="1"></div>
+            </div>
+            <div class="form-row">
+              <div><label>Tarak (ilmek/cm)</label><input type="number" id="rs-tarak" value="5" step="0.1" min="0.1"></div>
+              <div><label>Atkı (ilmek/cm)</label><input type="number" id="rs-atki" value="12" step="0.1" min="0.1"></div>
+            </div>
+            <div class="rs-calc-preview" id="rs-calc-prev">Hedef piksel: <strong>400 × 1800</strong></div>
+          </div>
+
+          <div style="margin-top:14px; margin-bottom:12px;">
+            <label style="font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--teal2);">Sığdırma Mantığı</label>
+            <select id="rs-fitMode" style="margin-top:6px;">
+            <option value="coloraware" selected>🎨 Renk-Aware (Orantılı Katman)</option>
+            <option value="intelligent">🧠 Otomatik (Bölge Tespiti)</option>
+            <option value="geometric">⬜ Geometrik / Klasik (Tile Repeat)</option>
+            <option value="organic">🌿 Organik / Kavisli (Kenar Koruma)</option>
+            <option value="detailed">🔍 Detaylı / Dokulu (Frekans Koruma)</option>
+            <option value="layout">📋 Akıllı Dizgi (Motifleri Ayırıp Dağıt)</option>
+            <option value="stretch">↔️ Sündürerek Uydur (Eski)</option>
+            <option value="cover">🔲 Orantılı Kes</option>
+            <option value="contain">📐 Orantılı Sığdır</option>
+            <option value="integer">🔢 Tamsayı Sığdır</option>
+          </select>
+          </div>
+
+          <div class="rs-algo-box">
+            <div class="rs-algo-title">Ölçekleme Algoritması</div>
+            <label class="rs-radio-row">
+              <input type="radio" name="rs-algo" value="pattern" checked>
+              <span><strong>Desen-Koruyucu</strong> — ince çizgi ve dar bağlantıları yaşatarak ölçekler <span class="rs-algo-tag">önerilen</span></span>
+            </label>
+            <label class="rs-radio-row">
+              <input type="radio" name="rs-algo" value="mode">
+              <span><strong>Mode-Filter</strong> — klasik alan-bazlı renk baskın ölçekleme (hızlı)</span>
+            </label>
+          </div>
+
+          <div class="rs-smooth-box">
+            <label class="rs-check-row">
+              <input type="checkbox" id="rs-smooth" checked>
+              <span class="rs-check-label">
+                <strong>3-2-1 Düzleştirme</strong>
+                <small>Desinatör kuralı: izole pikselleri ve diyagonal merdiven atlamalarını düzeltir. Palet korunur.</small>
+              </span>
+            </label>
+            <div class="rs-smooth-sub" id="rs-smooth-sub">
+              <label class="rs-radio-row">
+                <input type="radio" name="rs-smooth-strength" value="soft" checked>
+                <span>Hafif — yalnızca tamamen izole gürültü pikselleri temizler (desen korunur)</span>
+              </label>
+              <label class="rs-radio-row">
+                <input type="radio" name="rs-smooth-strength" value="strong">
+                <span>Güçlü — izole + küçük çıkıntılar (süreklilik kontrolü ile desen yine korunur)</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="rs-smooth-box" style="margin-top:10px;">
+            <label class="rs-check-row">
+              <input type="checkbox" id="rs-smart-repair" checked>
+              <span class="rs-check-label">
+                <strong style="color:var(--gold)">Akıllı Doku Tamiri (Tarak Onarıcı)</strong>
+                <small>Sündürmenin bozduğu/kalınlaştırdığı 1 piksellik tasarımcı taraklarını onarır.</small>
+              </span>
+            </label>
+          </div>
+
+          <button class="gbtn gbtn-teal" onclick="rsApply()" id="rs-apply-btn" style="width:100%;margin-top:10px;" disabled>
+            Ölçekle &amp; Paleti Koru
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Önizlemeler -->
+    <div class="rs-preview-grid" style="margin-top:16px;">
+      <div>
+        <div class="canvas-wrap" style="height:280px;">
+          <span class="canvas-label">Kaynak (Orijinal)</span>
+          <div class="canvas-ph" id="rs-ph-src">Dosya yükleyin</div>
+          <canvas id="rs-c-src" style="display:none;max-height:280px;"></canvas>
+        </div>
+      </div>
+      <div>
+        <div class="canvas-wrap" style="height:280px;">
+          <span class="canvas-label">Ölçeklenmiş Çıktı</span>
+          <div class="canvas-ph" id="rs-ph-out">Ölçekleme sonucu burada görünecek</div>
+          <canvas id="rs-c-out" style="display:none;max-height:280px;image-rendering:pixelated;"></canvas>
+        </div>
+        <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;" id="rs-dl-row" hidden>
+          <button class="gbtn gbtn-teal gbtn-sm" onclick="rsDownload('bmp')">BMP İndir</button>
+          <button class="gbtn gbtn-sm" onclick="rsDownload('png')">PNG İndir</button>
+          <button class="gbtn gbtn-sm" id="rs-detective-btn" onclick="rsDetectiveOpen()" style="background:linear-gradient(180deg,#ffd897,#f0a73a);color:#3a2a0a;border-color:rgba(255,255,255,0.6);">
+            🔍 Piksel Dedektifi
+          </button>
+          <div style="flex:1;"></div>
+          <span id="rs-out-info" style="font-size:11px;color:var(--text3);align-self:center;font-weight:500;"></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- PİKSEL DEDEKTİFİ PANELİ -->
+    <div id="rs-detective" style="display:none;margin-top:20px;">
+      <div class="rs-detective-header">
+        <div>
+          <div class="rs-det-title">🔍 Piksel Dedektifi <span style="font-size:10px;font-weight:600;letter-spacing:1.5px;color:#8e6820;background:rgba(232,200,121,0.35);padding:2px 7px;border-radius:6px;margin-left:6px;vertical-align:middle;">v2.0 · BAZ-AWARE</span></div>
+          <div class="rs-det-sub">Ölçeklemeden sonra kalan izole gürültü piksellerini bul ve düzelt. <strong>Baz tasarım çapraz-kontrolü:</strong> aday pikselin konumu kaynakta aynı renge denk geliyorsa (ince damar / kontur / aksan) dokunmaz, yalnızca kaynakta hiç bulunmayan <strong>gerçek scaler artifact</strong>'leri temizler.</div>
+        </div>
+        <button class="gbtn gbtn-sm" onclick="rsDetectiveClose()">Kapat</button>
+      </div>
+
+      <div class="rs-det-stats" id="rs-det-stats">Analiz ediliyor…</div>
+
+      <div class="rs-det-actions">
+        <button class="gbtn gbtn-primary" id="rs-det-autofix" onclick="rsDetectiveAutoFix()">
+          ⚡ Hepsini Otomatik Düzelt
+        </button>
+        <button class="gbtn gbtn-sm" id="rs-det-review" onclick="rsDetectiveReviewMode()">
+          👁 Bir Bir İncele
+        </button>
+        <button class="gbtn gbtn-sm" id="rs-det-revert" onclick="rsDetectiveRevert()" style="display:none;">
+          ↶ Geri Al
+        </button>
+      </div>
+
+      <div class="rs-det-canvas-wrap">
+        <canvas id="rs-det-canvas" style="max-width:100%;height:auto;image-rendering:pixelated;"></canvas>
+      </div>
+
+      <div id="rs-det-review-panel" style="display:none;" class="rs-det-review">
+        <div class="rs-det-zoom-grid">
+          <div>
+            <div class="rs-det-zoom-title">Sorunlu Piksel (x, y)</div>
+            <canvas id="rs-det-zoom" width="220" height="220" style="image-rendering:pixelated;border:1px solid var(--border);border-radius:8px;"></canvas>
+          </div>
+          <div class="rs-det-review-info">
+            <div id="rs-det-current">Sorun #0 / 0</div>
+            <div class="rs-det-color-row">
+              <span>Mevcut:</span>
+              <span class="rs-det-color-swatch" id="rs-det-curr-swatch"></span>
+              <span id="rs-det-curr-hex">#------</span>
+            </div>
+            <div class="rs-det-color-row">
+              <span>Önerilen:</span>
+              <span class="rs-det-color-swatch" id="rs-det-sug-swatch"></span>
+              <span id="rs-det-sug-hex">#------</span>
+            </div>
+            <div class="rs-det-review-buttons">
+              <button class="gbtn gbtn-teal gbtn-sm" onclick="rsDetectiveAccept()">✓ Düzelt</button>
+              <button class="gbtn gbtn-sm" onclick="rsDetectiveSkip()">↷ Atla</button>
+              <button class="gbtn gbtn-sm" onclick="rsDetectivePrev()">← Önceki</button>
+              <button class="gbtn gbtn-sm" onclick="rsDetectiveNext()">Sonraki →</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── STEP NAV ─────────────────────────────────────────────── -->
+<div id="steps">
+  <div class="step active" id="step-0" onclick="goStep(0)">
+    <div class="step-num">1</div>
+    <span class="step-label">Görsel Yükle</span>
+  </div>
+  <span class="step-arrow">›</span>
+  <div class="step" id="step-1" onclick="goStep(1)">
+    <div class="step-num">2</div>
+    <span class="step-label">Renk İndirgeme</span>
+    <span class="step-hint">isteğe bağlı</span>
+  </div>
+  <span class="step-arrow">›</span>
+  <div class="step" id="step-2" onclick="goStep(2)">
+    <div class="step-num">3</div>
+    <span class="step-label">Pikselleştir &amp; Ölçek</span>
+  </div>
+  <span class="step-arrow">›</span>
+  <div class="step" id="step-3" onclick="goStep(3)">
+    <div class="step-num">4</div>
+    <span class="step-label">Karşılaştır &amp; Isı Haritası</span>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════ -->
+<!-- PANEL 0: GÖRSEL YÜKLE                                       -->
+<!-- ══════════════════════════════════════════════════════════ -->
+<div class="panel active" id="p0">
+  <h1 class="headline">Halı desenini dijitalleştirin</h1>
+  <p class="subline">Yüksek çözünürlüklü bir halı görseli yükleyin — gerisi otomatik.</p>
+
+  <div id="upload-zone">
+    <div class="upload-icon-wrap">
+      <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+        <rect x="3" y="7" width="26" height="20" rx="3" stroke="#b8872e" stroke-width="1.6"/>
+        <circle cx="11" cy="14" r="3" stroke="#b8872e" stroke-width="1.6"/>
+        <path d="M3 22 l8-7 6 6 5-4 7 6" stroke="#b8872e" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M16 1 v10 M12 5 l4-4 4 4" stroke="#b8872e" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+    <p>Halı görselini sürükleyin ya da tıklayın</p>
+    <small>PNG · BMP · JPG · TIFF · WEBP</small>
+  </div>
+
+  <div id="upload-result" style="display:none; margin-top:28px;">
+    <div class="two-col">
+      <div>
+        <div class="canvas-wrap" style="height:360px;">
+          <span class="canvas-label">Yüklenen Görsel</span>
+          <canvas id="c-orig" style="max-height:360px;"></canvas>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title">Görsel Bilgisi</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:12px;margin-bottom:14px;">
+          <div class="stat-box"><div class="val" id="s-ow">—</div><div class="lbl">Genişlik (px)</div></div>
+          <div class="stat-box"><div class="val" id="s-oh">—</div><div class="lbl">Yükseklik (px)</div></div>
+          <div class="stat-box"><div class="val" id="s-rat">—</div><div class="lbl">En/Boy</div></div>
+          <div class="stat-box"><div class="val" id="s-ucol">—</div><div class="lbl">Benzersiz Renk</div></div>
+        </div>
+        <p style="font-size:12.5px;color:var(--text3);line-height:1.7;margin-bottom:18px;">
+          Görsel başarıyla yüklendi. Renk sayısını indirgemek istiyorsanız önce Adım 2'ye geçin; gerek yoksa doğrudan pikselleştirmeye geçebilirsiniz.
+        </p>
+        <div style="display:flex;flex-direction:column;gap:10px;">
+          <button class="gbtn gbtn-primary gbtn-next" onclick="goStep(1)">
+            Renk İndirgemesine Geç (Adım 2)
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <button class="gbtn gbtn-teal gbtn-next" onclick="skipToPixelate()">
+            Direkt Pikselleştirmeye Geç (Adım 3)
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════ -->
+<!-- PANEL 1: RENK İNDİRGEME                                     -->
+<!-- ══════════════════════════════════════════════════════════ -->
+<div class="panel" id="p1">
+  <div class="step-banner">
+    <span class="badge">Adım 2</span>
+    Orijinal görsel üzerinde renk sayısını indirgeyin. Çıkan görsel sonraki adımda pikselleştirme kaynağı olur.
+  </div>
+
+  <div class="two-col" style="margin-bottom:20px;">
+    <div class="card">
+      <div class="card-title">Renk İndirgeme Ayarları</div>
+      <div class="slider-row">
+        <label>Renk Sayısı</label>
+        <input type="range" id="k-slider" min="2" max="12" step="1" value="12" oninput="document.getElementById('k-val').textContent=this.value">
+        <span class="sv" id="k-val">12</span>
+      </div>
+      <p style="font-size:12px;color:var(--text3);margin-bottom:16px;line-height:1.7;">Üretim makinesi <strong>maksimum 8 renkte</strong> çalışır. Ancak Nano Banana çıktısındaki <strong>koyu kontur tonlarını ve ara geçişleri yakalayabilmek</strong> için k-means'i <strong>12 renge kadar</strong> çalıştırabilirsiniz — sonra <strong>Sabit Palet Modu</strong>'nda istemediğiniz ara tonları silip 8'e indirin. Bu yöntem snap algoritmasının yanlış renge atlama hatasını önler.</p>
+      <button class="gbtn gbtn-primary" onclick="reduceColors()" style="width:100%;">Renk İndirgemesini Uygula</button>
+    </div>
+    <div class="card">
+      <div class="card-title" style="display:flex;justify-content:space-between;align-items:center;">
+        <span style="display:flex;align-items:center;gap:8px;"><span style="width:5px;height:5px;border-radius:50%;background:var(--gold);box-shadow:0 0 10px var(--gold-glow);"></span>Renk Paleti</span>
+        <button class="gbtn gbtn-sm" onclick="copyAllColors()">Tümünü Kopyala</button>
+      </div>
+      <div id="color-list"><span style="color:var(--text3);font-size:13px;">Renk indirgemesi bekleniyor…</span></div>
+    </div>
+  </div>
+
+  <div class="two-col">
+    <div>
+      <div class="canvas-wrap" style="height:340px;">
+        <span class="canvas-label">Orijinal</span>
+        <canvas id="c-col-orig" style="max-height:340px;"></canvas>
+      </div>
+    </div>
+    <div>
+      <div class="canvas-wrap" style="height:340px;">
+        <span class="canvas-label">Renk İndirgenmiş</span>
+        <div class="canvas-ph" id="ph-col">Renk indirgemesi bekleniyor…</div>
+        <canvas id="c-col" style="display:none; max-height:340px;"></canvas>
+      </div>
+      <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;">
+        <button class="gbtn gbtn-teal gbtn-sm" id="dl-col" style="display:none;" onclick="dlCanvas('c-col','hali-renkli.png')">PNG İndir</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ▼▼▼ YENİ: SABİT PALET MODU ▼▼▼ -->
+  <div class="card fp-card" style="margin-top:20px;">
+    <div class="card-title">Sabit Palet Modu — Anti-Aliasing Temizleyici</div>
+    <div class="tip-box">
+      <p>Nano Banana çıktısının renk lekeleri arasındaki <strong>ara ton (anti-aliasing) piksellerini</strong> hedef paletteki en yakın saf renge zorla snap eder. Kenardaki çillenmeleri ve yalancı renkleri yok eder. Renk indirgemeden sonra çalışır.</p>
+    </div>
+
+    <div style="display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap;">
+      <button class="gbtn gbtn-sm" onclick="importPaletteFromReducer()">
+        ↓ Mevcut Paleti İçeri Al
+      </button>
+      <button class="gbtn gbtn-sm" onclick="addPaletteSlot()">
+        + Renk Ekle
+      </button>
+      <button class="gbtn gbtn-sm" onclick="clearFixedPalette()">
+        Temizle
+      </button>
+    </div>
+
+    <div id="fixed-palette-list">
+      <div class="fp-empty">Önce renk indirgemesini yapın, sonra <strong>"Mevcut Paleti İçeri Al"</strong> tuşuna basın. İstemediğiniz renkleri × ile silebilir, hex değerlerini elle düzenleyebilirsiniz.</div>
+    </div>
+
+    <button class="gbtn gbtn-teal" onclick="applyFixedPalette()" style="width:100%;margin-top:14px;" id="snap-btn" disabled>
+      Bu Palete Snap Et &amp; Pikselleştirme Kaynağına Aktar
+    </button>
+
+    <div id="snap-result" style="margin-top:12px;"></div>
+  </div>
+  <!-- ▲▲▲ YENİ ▲▲▲ -->
+
+  <div id="color-next" style="display:none; margin-top:10px;">
+    <button class="gbtn gbtn-primary gbtn-next" onclick="goStep(2)">
+      Pikselleştirmeye Geç
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════ -->
+<!-- PANEL 2: PİKSELLEŞTİR & ÖLÇEK                                -->
+<!-- ══════════════════════════════════════════════════════════ -->
+<div class="panel" id="p2">
+  <div class="step-banner">
+    <span class="badge">Adım 3</span>
+    Kaynak: <strong id="pix-source-label">renk indirgenmiş görsel</strong>. Halı ebadı ve tarak/atkı değerlerini girin — <strong>Hesapla</strong> butonu tek tıkla pikselleştirir.
+  </div>
+
+  <!-- Gizli boyut inputları -->
+  <div style="display:none;">
+    <input type="number" id="px-w" value="400" min="10" max="5000" oninput="onWChange(this.value)">
+    <input type="number" id="px-h" value="600" min="10" max="5000" oninput="onHChange(this.value)">
+    <div id="lock-box" onclick="toggleAspect()">
+      <svg id="lock-icon" width="10" height="11" viewBox="0 0 10 11" fill="none" style="display:none;"><rect x="1.5" y="4.5" width="7" height="5.5" rx="1.5" stroke="#b8872e" stroke-width="1.2"/><path d="M3 4.5V3a2 2 0 014 0v1.5" stroke="#b8872e" stroke-width="1.2" fill="none"/></svg>
+      <svg id="unlock-icon" width="10" height="11" viewBox="0 0 10 11" fill="none"><rect x="1.5" y="4.5" width="7" height="5.5" rx="1.5" stroke="#9a8e80" stroke-width="1.2"/><path d="M3 4.5V3a2 2 0 014 0" stroke="#9a8e80" stroke-width="1.2" fill="none" stroke-dasharray="2 1"/></svg>
+    </div>
+    <span id="aspect-ratio-label"></span>
+    <button id="btn-from-calc" onclick="applyCalcSize()"></button>
+  </div>
+
+  <div class="two-col" style="margin-bottom:20px;">
+    <!-- Sol: Tarak/Atkı Hesabı -->
+    <div style="display:flex;flex-direction:column;gap:16px;">
+      <div class="card">
+        <div class="card-title">Tarak / Atkı Hesabı</div>
+        <div class="form-row">
+          <div><label>Halı Eni (cm)</label><input type="number" id="c-en" value="80" min="1"></div>
+          <div><label>Halı Boyu (cm)</label><input type="number" id="c-boy" value="150" min="1"></div>
+        </div>
+        <div class="form-row">
+          <div><label>Tarak (ilmek/cm)</label><input type="number" id="c-tarak" value="5" min="0.1" step="0.1" placeholder="Örn: 4, 5, 7"></div>
+          <div><label>Atkı / Sıklık (ilmek/cm)</label><input type="number" id="c-atki" value="12" min="0.1" step="0.1" placeholder="Örn: 10, 12, 15"></div>
+        </div>
+
+        <div style="margin-top:14px; margin-bottom:12px;">
+          <label style="font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--gold2);">Sığdırma Mantığı</label>
+          <select id="c-fitMode" style="margin-top:6px;">
+            <option value="stretch">Sündürerek Uydur (Eski - Orantı Bozulabilir)</option>
+            <option value="cover">Orantılı Kes (Görseli Büyüt, Taşanları Kırp)</option>
+            <option value="contain" selected>Orantılı Sığdır (Makine için Boşluk Doldur)</option>
+            <option value="integer">Tamsayı Sığdır (Kusursuz Kareler - Makine Boşluğu Bırakır)</option>
+          </select>
+        </div>
+
+        <button class="gbtn gbtn-primary" onclick="calcPixels()" style="width:100%;margin-bottom:14px;">Hesapla &amp; Pikselleştir</button>
+
+        <div style="font-size:10px;color:var(--text3);margin-bottom:8px;letter-spacing:1.2px;text-transform:uppercase;font-weight:600;">Hazır Presetler</div>
+        <div class="preset-row">
+          <button class="preset-chip" onclick="setPreset(4,10)">4 × 10</button>
+          <button class="preset-chip" onclick="setPreset(5,12)">5 × 12</button>
+          <button class="preset-chip" onclick="setPreset(7,14)">7 × 14</button>
+          <button class="preset-chip" onclick="setPreset(8,16)">8 × 16</button>
+          <button class="preset-chip" onclick="setPreset(10,20)">10 × 20</button>
+        </div>
+
+        <div class="tip-box" style="margin-top:14px;">
+          <p>Her piksel, kaynak görseldeki en yakın pikselden <strong>aynen kopyalanır</strong> — renk karışımı olmaz.</p>
+        </div>
+
+        <div id="calc-result" style="margin-top:12px;"><span style="color:var(--text3);font-size:13px;">Değerleri girin ve hesapla butonuna basın.</span></div>
+      </div>
+    </div>
+
+    <!-- Sağ: Önizleme -->
+    <div style="display:flex;flex-direction:column;gap:16px;">
+      <div>
+        <div class="canvas-wrap" style="height:280px;">
+          <span class="canvas-label">Renk İndirgenmiş (Kaynak)</span>
+          <div class="canvas-ph" id="ph-src-prev">Renk indirgeme bekleniyor</div>
+          <canvas id="c-src-prev" style="display:none; max-height:280px;"></canvas>
+        </div>
+      </div>
+      <div>
+        <div class="canvas-wrap" style="height:280px;">
+          <span class="canvas-label">Pikselleştirilmiş Çıktı</span>
+          <div class="canvas-ph" id="ph-proc">Hesapla butonuna basın</div>
+          <canvas id="c-proc" style="display:none; max-height:280px;"></canvas>
+        </div>
+        <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;">
+          <button class="gbtn gbtn-teal gbtn-sm" id="dl-png" style="display:none" onclick="dlCanvas('c-proc','hali-piksel.png')">PNG İndir</button>
+          <button class="gbtn gbtn-sm" id="dl-bmp" style="display:none" onclick="dlCanvas('c-proc','hali-piksel.bmp')">BMP İndir</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="size-stats" style="display:none; margin-bottom:16px;">
+    <div class="three-col">
+      <div class="stat-box"><div class="val" id="s-pw">—</div><div class="lbl">Çıktı Genişlik</div></div>
+      <div class="stat-box"><div class="val" id="s-ph">—</div><div class="lbl">Çıktı Yükseklik</div></div>
+      <div class="stat-box"><div class="val" id="s-tot">—</div><div class="lbl">Toplam Piksel</div></div>
+    </div>
+  </div>
+
+  <div id="pix-next" style="display:none;">
+    <button class="gbtn gbtn-primary gbtn-next" onclick="goStep(3)">
+      Karşılaştır &amp; Isı Haritasına Geç
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════ -->
+<!-- PANEL 3: KARŞILAŞTIR & ISI HARİTASI                          -->
+<!-- ══════════════════════════════════════════════════════════ -->
+<div class="panel" id="p3">
+
+  <!-- A: Karşılaştırma -->
+  <div style="margin-bottom:28px;">
+    <div style="font-size:13px;font-weight:700;color:var(--gold2);margin-bottom:14px;display:flex;align-items:center;gap:10px;letter-spacing:-0.005em;">
+      <span style="background:linear-gradient(180deg,#f0c976,#b9923f);color:#3a2a0a;border-radius:50%;width:22px;height:22px;display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;flex-shrink:0;box-shadow:0 2px 8px rgba(184,135,46,0.4);">A</span>
+      Yan Yana Karşılaştırma
+    </div>
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px;flex-wrap:wrap;">
+      <button class="gbtn gbtn-sm" onclick="zoomBoth(1.3)">+ Yakınlaş</button>
+      <button class="gbtn gbtn-sm" onclick="zoomBoth(1/1.3)">− Uzaklaş</button>
+      <button class="gbtn gbtn-sm" onclick="resetZoom()">Sıfırla</button>
+      <div style="width:1px;height:18px;background:var(--border-strong);margin:0 2px;"></div>
+      <label style="display:flex;align-items:center;gap:8px;font-size:12px;color:var(--text2);cursor:pointer;margin:0;">
+        <div id="sync-box" onclick="toggleSync()" style="width:18px;height:18px;border:1.5px solid var(--gold);border-radius:5px;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all .2s;flex-shrink:0;background:rgba(240,201,118,0.25);">
+          <svg width="10" height="9" viewBox="0 0 9 8" fill="none"><path d="M1 4h7M5 1l3 3-3 3" stroke="#b8872e" stroke-width="1.3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        Zoom senkronize
+      </label>
+      <span id="zoom-label" style="font-size:11px;color:var(--text3);padding:3px 10px;background:rgba(255,255,255,0.6);border:1px solid var(--border);border-radius:8px;font-weight:600;">%100</span>
+      <span style="font-size:11px;color:var(--text3);">Sürükle: kaydır · Tekerlek: zoom</span>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;">
+      <div style="display:flex;flex-direction:column;gap:8px;">
+        <div style="display:flex;align-items:center;justify-content:space-between;">
+          <span style="font-size:10px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:var(--text3);">Orijinal</span>
+          <span id="info-orig" style="font-size:11px;color:var(--text3);font-weight:500;"></span>
+        </div>
+        <div id="vp-orig" class="viewer-vp">
+          <canvas id="cv-orig" style="position:absolute;top:0;left:0;image-rendering:auto;transform-origin:0 0;"></canvas>
+          <div class="canvas-ph" id="ph-vp-orig" style="height:100%;">Görsel yüklenmedi</div>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:8px;">
+        <div style="display:flex;align-items:center;justify-content:space-between;">
+          <span style="font-size:10px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:var(--text3);">Pikselleştirilmiş</span>
+          <span id="info-proc" style="font-size:11px;color:var(--text3);font-weight:500;"></span>
+        </div>
+        <div id="vp-proc" class="viewer-vp">
+          <canvas id="cv-proc" style="position:absolute;top:0;left:0;image-rendering:pixelated;transform-origin:0 0;"></canvas>
+          <div class="canvas-ph" id="ph-vp-proc" style="height:100%;">Pikselleştirme bekleniyor</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="accent-divider"></div>
+
+  <!-- B: Isı haritası -->
+  <div>
+    <div style="font-size:13px;font-weight:700;color:var(--gold2);margin-bottom:14px;display:flex;align-items:center;gap:10px;">
+      <span style="background:linear-gradient(180deg,#f0c976,#b9923f);color:#3a2a0a;border-radius:50%;width:22px;height:22px;display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;flex-shrink:0;box-shadow:0 2px 8px rgba(184,135,46,0.4);">B</span>
+      Kabartma Isı Haritası
+    </div>
+    <div class="card" style="max-width:460px;margin-bottom:18px;">
+      <div class="card-title">Ayarlar</div>
+      <p style="font-size:12.5px;color:var(--text2);line-height:1.65;margin-bottom:14px;">
+        Halı dokunduğunuzda hangi bölgelerin <strong style="color:var(--gold2)">kabartı</strong> (yüksek), hangilerinin <strong style="color:var(--teal2)">çökük</strong> (düşük) kalacağını tahmin eder. Koyu/doygun renkler yüksek kabartma; açık renkler düşük kabartma olarak yorumlanır.
+      </p>
+      <div class="slider-row">
+        <label>Bulanıklık Yarıçapı</label>
+        <input type="range" id="h-blur" min="1" max="20" step="1" value="6" oninput="document.getElementById('h-blur-v').textContent=this.value+'px'">
+        <span class="sv" id="h-blur-v">6px</span>
+      </div>
+      <button class="gbtn gbtn-primary" onclick="generateHeatmap()" style="width:100%;">Haritayı Oluştur</button>
+    </div>
+    <div style="max-width:660px;">
+      <div class="canvas-wrap" style="height:480px;">
+        <span class="canvas-label">Isı Haritası</span>
+        <div class="canvas-ph" id="ph-heat">Pikselleştirme yapıldıktan sonra oluşturabilirsiniz</div>
+        <canvas id="c-heat" style="display:none; max-width:100%; max-height:480px; width:auto; height:auto;"></canvas>
+      </div>
+    </div>
+    <div id="heat-legend" style="display:none; margin-top:14px; max-width:660px;">
+      <span>Düşük kabartma</span>
+      <div id="heat-grad"></div>
+      <span>Yüksek kabartma</span>
+    </div>
+    <p id="heat-note" style="display:none; font-size:12px;color:var(--text3);margin-top:12px;line-height:1.7; max-width:660px;">
+      Piksellerin parlaklık ve doygunluk yoğunluğuna göre halıdaki kabartma bölgelerini tahmin eder. Koyu/doygun renkler yüksek, açık renkler düşük kabartmayı temsil eder.
+    </p>
+  </div>
+</div>
+
+<div id="toast">Kopyalandı!</div>
+
+<script>
+// Ambient cursor-follow glow — smooth rAF lerp
+(function(){
+  let tx = 50, ty = 30, cx = 50, cy = 30;
+  document.addEventListener('mousemove', e => {
+    tx = e.clientX / window.innerWidth * 100;
+    ty = e.clientY / window.innerHeight * 100;
+  }, { passive: true });
+  function tick() {
+    cx += (tx - cx) * 0.16;
+    cy += (ty - cy) * 0.16;
+    document.body.style.setProperty('--mx', cx.toFixed(2) + '%');
+    document.body.style.setProperty('--my', cy.toFixed(2) + '%');
+    requestAnimationFrame(tick);
+  }
+  tick();
+})();
+
+// ── STATE ─────────────────────────────────────────────────────
+let origImg    = null;
+let colorData  = null;
+let procData   = null;
+let calcRes    = null;
+let aspectLocked = false;
+let aspectRatio  = 1;
+
+// ── STEP NAV ──────────────────────────────────────────────────
+const STEPS = 4;
+function goStep(i) {
+  document.querySelectorAll('.panel').forEach((p,j) => p.classList.toggle('active', j===i));
+  document.querySelectorAll('#steps .step').forEach((s,j) => s.classList.toggle('active', j===i));
+  // Adım 4'e geçerken canvas'ları yeniden fit et (panel gizliyken clientWidth=0 olur)
+  if (i === 3) {
+    requestAnimationFrame(() => {
+      const cvOrig = document.getElementById('cv-orig');
+      const cvProc = document.getElementById('cv-proc');
+      if (cvOrig && cvOrig.width) fitCanvas('orig');
+      if (cvProc && cvProc.width) fitCanvas('proc');
+    });
+  }
+}
+function markDone(i) {
+  const s = document.getElementById('step-'+i);
+  if(s) s.classList.add('done');
+  if(i+1 < STEPS) {
+    const nxt = document.getElementById('step-'+(i+1));
+    if(nxt) nxt.classList.add('done');
+  }
+}
+function skipToPixelate() {
+  colorData = null;
+  markDone(0);
+  document.getElementById('step-1').classList.remove('done');
+  document.getElementById('step-2').classList.add('done');
+  const lbl = document.getElementById('pix-source-label');
+  if(lbl) lbl.textContent = 'orijinal görsel (renk indirgeme atlandı)';
+  if(origImg) {
+    const cp = document.getElementById('c-src-prev');
+    cp.width = origImg.width; cp.height = origImg.height;
+    cp.getContext('2d').drawImage(origImg, 0, 0);
+    show('c-src-prev'); hide('ph-src-prev');
+  }
+  goStep(2);
+}
+
+// ── FILE LOAD ─────────────────────────────────────────────────
+document.getElementById('file-input').addEventListener('change', e => {
+  if(e.target.files[0]) loadFile(e.target.files[0]);
+});
+(function(){
+  const uz = document.getElementById('upload-zone');
+  uz.addEventListener('click', () => document.getElementById('file-input').click());
+  uz.addEventListener('dragover', e => { e.preventDefault(); uz.classList.add('drag'); });
+  uz.addEventListener('dragleave', () => uz.classList.remove('drag'));
+  uz.addEventListener('drop', e => {
+    e.preventDefault(); uz.classList.remove('drag');
+    if(e.dataTransfer.files[0]) loadFile(e.dataTransfer.files[0]);
+  });
+})();
+
+function loadFile(file) {
+  const reader = new FileReader();
+  reader.onload = ev => {
+    const img = new Image();
+    img.onload = () => {
+      origImg = img;
+      colorData = null; procData = null;
+
+      [1,2,3].forEach(i => document.getElementById('step-'+i).classList.remove('done'));
+
+      const c = document.getElementById('c-orig');
+      c.width = img.width; c.height = img.height;
+      c.getContext('2d').drawImage(img, 0, 0);
+
+      document.getElementById('s-ow').textContent  = img.width + 'px';
+      document.getElementById('s-oh').textContent  = img.height + 'px';
+      document.getElementById('s-rat').textContent = (img.width/img.height).toFixed(2);
+
+      document.getElementById('px-w').value = img.width;
+      document.getElementById('px-h').value = img.height;
+      aspectRatio = img.width / img.height;
+
+      // Benzersiz renk sayısını hesapla
+      const tmpC = document.createElement('canvas');
+      tmpC.width = img.width; tmpC.height = img.height;
+      tmpC.getContext('2d').drawImage(img, 0, 0);
+      const imgData = tmpC.getContext('2d').getImageData(0, 0, img.width, img.height).data;
+      const colorSet = new Set();
+      for(let i=0; i<imgData.length; i+=4){
+        colorSet.add((imgData[i]<<16)|(imgData[i+1]<<8)|imgData[i+2]);
+      }
+      document.getElementById('s-ucol').textContent = colorSet.size.toLocaleString('tr-TR');
+
+      document.getElementById('upload-zone').style.display   = 'none';
+      document.getElementById('upload-result').style.display = 'block';
+
+      const co = document.getElementById('c-col-orig');
+      co.width = img.width; co.height = img.height;
+      co.getContext('2d').drawImage(img, 0, 0);
+
+      const cv = document.getElementById('cv-orig');
+      cv.width = img.width; cv.height = img.height;
+      cv.getContext('2d').drawImage(img, 0, 0);
+      document.getElementById('info-orig').textContent = img.width + '×' + img.height + 'px';
+      hide('ph-vp-orig');
+      fitCanvas('orig');
+
+      markDone(0);
+    };
+    img.src = ev.target.result;
+  };
+  reader.readAsDataURL(file);
+}
+
+// ── HELPERS ───────────────────────────────────────────────────
+function show(id){ const e=document.getElementById(id); if(e) e.style.display='block'; }
+function hide(id){ const e=document.getElementById(id); if(e) e.style.display='none'; }
+function showToast(msg){
+  const t=document.getElementById('toast'); t.textContent=msg;
+  t.classList.add('show'); setTimeout(()=>t.classList.remove('show'),2200);
+}
+function dlCanvas(id, name) {
+  const c = document.getElementById(id);
+  if(!c) return;
+  const a = document.createElement('a');
+  a.download = name;
+  if(name.toLowerCase().endsWith('.bmp')) {
+    // Gerçek BMP encoder — canvas.toDataURL('image/bmp') tüm tarayıcılarda yok
+    const blob = canvasToBMP(c);
+    const url = URL.createObjectURL(blob);
+    a.href = url;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  } else {
+    a.href = c.toDataURL('image/png');
+    a.click();
+  }
+}
+
+// Gerçek 24-bit BMP encoder — Windows/Photoshop/NedGraphics/Booria tarafından native açılır
+function canvasToBMP(canvas) {
+  const ctx = canvas.getContext('2d');
+  const w = canvas.width, h = canvas.height;
+  const imgData = ctx.getImageData(0, 0, w, h).data;
+
+  // BMP satırları 4-byte hizalı olmalı
+  const rowSize = Math.floor((24 * w + 31) / 32) * 4;
+  const imgSize = rowSize * h;
+  const fileSize = 54 + imgSize;
+
+  const buf = new ArrayBuffer(fileSize);
+  const dv = new DataView(buf);
+  const u8 = new Uint8Array(buf);
+
+  // BITMAPFILEHEADER (14 bayt)
+  u8[0] = 0x42; u8[1] = 0x4D;               // 'BM'
+  dv.setUint32(2, fileSize, true);
+  dv.setUint32(6, 0, true);                  // reserved
+  dv.setUint32(10, 54, true);                // pixel data offset
+
+  // BITMAPINFOHEADER (40 bayt)
+  dv.setUint32(14, 40, true);                // header boyutu
+  dv.setInt32(18, w, true);
+  dv.setInt32(22, -h, true);                 // negatif yükseklik = top-down
+  dv.setUint16(26, 1, true);                 // planes
+  dv.setUint16(28, 24, true);                // bits per pixel
+  dv.setUint32(30, 0, true);                 // BI_RGB (sıkıştırmasız)
+  dv.setUint32(34, imgSize, true);
+  dv.setUint32(38, 2835, true);              // X DPI (72)
+  dv.setUint32(42, 2835, true);              // Y DPI (72)
+  dv.setUint32(46, 0, true);                 // palette rengi sayısı
+  dv.setUint32(50, 0, true);                 // important colors
+
+  // Pixel data — BGR sırası, top-down (negative height), row padding
+  let offset = 54;
+  for(let y = 0; y < h; y++) {
+    const rowStart = offset;
+    for(let x = 0; x < w; x++) {
+      const i = (y * w + x) * 4;
+      u8[offset++] = imgData[i + 2]; // B
+      u8[offset++] = imgData[i + 1]; // G
+      u8[offset++] = imgData[i];     // R
+    }
+    // Satır padding (4'ün katına tamamla)
+    while((offset - rowStart) % 4 !== 0) u8[offset++] = 0;
+  }
+
+  return new Blob([buf], { type: 'image/bmp' });
+}
+
+// ── ASPECT RATIO ──────────────────────────────────────────────
+function toggleAspect() {
+  aspectLocked = !aspectLocked;
+  const box = document.getElementById('lock-box');
+  const li  = document.getElementById('lock-icon');
+  const ui  = document.getElementById('unlock-icon');
+  if(!box) return;
+  if(aspectLocked) {
+    const w = parseInt(document.getElementById('px-w').value)||1;
+    const h = parseInt(document.getElementById('px-h').value)||1;
+    aspectRatio = w/h;
+    box.style.borderColor = 'var(--gold)';
+    box.style.background  = 'rgba(240,201,118,0.25)';
+    if(li) li.style.display='block';
+    if(ui) ui.style.display='none';
+    updateAspectLabel();
+  } else {
+    box.style.borderColor='var(--border-strong)'; box.style.background='rgba(255,255,255,0.5)';
+    if(li) li.style.display='none';
+    if(ui) ui.style.display='block';
+    const lbl=document.getElementById('aspect-ratio-label'); if(lbl) lbl.textContent='';
+  }
+}
+function updateAspectLabel() {
+  const w=parseInt(document.getElementById('px-w').value)||1;
+  const h=parseInt(document.getElementById('px-h').value)||1;
+  const g=gcd(w,h);
+  const lbl=document.getElementById('aspect-ratio-label'); if(lbl) lbl.textContent='('+Math.round(w/g)+':'+Math.round(h/g)+')';
+}
+function gcd(a,b){ return b===0?a:gcd(b,a%b); }
+function onWChange(val){ if(!aspectLocked) return; document.getElementById('px-h').value=Math.round(parseInt(val)/aspectRatio); }
+function onHChange(val){ if(!aspectLocked) return; document.getElementById('px-w').value=Math.round(parseInt(val)*aspectRatio); }
+
+// ── COLOR REDUCTION ───────────────────────────────────────────
+function getOrigData() {
+  if(!origImg) return null;
+  const tmp = document.createElement('canvas');
+  tmp.width = origImg.width; tmp.height = origImg.height;
+  tmp.getContext('2d').drawImage(origImg, 0, 0);
+  return tmp.getContext('2d').getImageData(0, 0, tmp.width, tmp.height);
+}
+
+function reduceColors() {
+  if(!origImg){ alert('Önce görsel yükleyin.'); return; }
+  const src = getOrigData();
+  const k = parseInt(document.getElementById('k-slider').value);
+  const d = src.data;
+
+  const pixels = [];
+  for(let i=0;i<d.length;i+=4) pixels.push([d[i],d[i+1],d[i+2]]);
+  const step = Math.max(1, Math.floor(pixels.length/20000));
+  const sample = pixels.filter((_,i)=>i%step===0);
+  const palette = kMeans(sample, k, 25);
+  const out = mapToPalette(d, palette);
+
+  const c = document.getElementById('c-col');
+  c.width = src.width; c.height = src.height;
+  const ctx = c.getContext('2d');
+  const id = ctx.createImageData(src.width, src.height);
+  id.data.set(out); ctx.putImageData(id, 0, 0);
+  colorData = id;
+
+  show('c-col'); hide('ph-col');
+  show('dl-col'); show('color-next');
+
+  const cp = document.getElementById('c-src-prev');
+  cp.width = src.width; cp.height = src.height;
+  cp.getContext('2d').putImageData(id, 0, 0);
+  show('c-src-prev'); hide('ph-src-prev');
+
+  const counts={};
+  for(let i=0;i<out.length;i+=4){
+    const h=rgbHex(out[i],out[i+1],out[i+2]);
+    counts[h]=(counts[h]||0)+1;
+  }
+  const total = Object.values(counts).reduce((a,b)=>a+b,0);
+  const sorted = Object.entries(counts).sort((a,b)=>b[1]-a[1]);
+  const list = document.getElementById('color-list');
+  list.innerHTML='';
+  sorted.forEach(([hex,cnt])=>{
+    const pct=((cnt/total)*100).toFixed(1);
+    const el=document.createElement('div');
+    el.className='color-item'; el.title='Kopyala: '+hex;
+    el.innerHTML=`<div class="color-dot" style="background:${hex}"></div><span class="color-hex">${hex}</span><span class="color-pct">${pct}%</span><span class="copy-tag">kopyala</span>`;
+    el.onclick=()=>{ navigator.clipboard.writeText(hex); showToast('Kopyalandı: '+hex); };
+    list.appendChild(el);
+  });
+
+  markDone(1);
+  const lbl = document.getElementById('pix-source-label');
+  if(lbl) lbl.textContent = 'renk indirgenmiş görsel';
+}
+
+function copyAllColors() {
+  const hexes=[...document.querySelectorAll('#color-list .color-hex')].map(e=>e.textContent);
+  if(!hexes.length) return;
+  navigator.clipboard.writeText(hexes.join('\n'));
+  showToast('Tüm '+hexes.length+' renk kopyalandı!');
+}
+
+function kMeans(pixels, k, iters) {
+  // K-means++ initialization: küçük alanların (nadir renklerin) kaybolmasını önler
+  // Rastgele init yerine, mevcut merkezlerden en uzak noktaları ağırlıklı seçer
+  let centers = [];
+  centers.push([...pixels[Math.floor(Math.random() * pixels.length)]]);
+
+  for(let c = 1; c < k; c++) {
+    const dists = new Float64Array(pixels.length);
+    let totalDist = 0;
+    for(let i = 0; i < pixels.length; i++) {
+      let minD = Infinity;
+      for(let j = 0; j < centers.length; j++) {
+        const ct = centers[j];
+        const d = (pixels[i][0]-ct[0])**2 + (pixels[i][1]-ct[1])**2 + (pixels[i][2]-ct[2])**2;
+        if(d < minD) minD = d;
+      }
+      dists[i] = minD;
+      totalDist += minD;
+    }
+    if(totalDist === 0) {
+      centers.push([...pixels[Math.floor(Math.random() * pixels.length)]]);
+      continue;
+    }
+    let r = Math.random() * totalDist;
+    let picked = pixels.length - 1;
+    for(let i = 0; i < pixels.length; i++) {
+      r -= dists[i];
+      if(r <= 0) { picked = i; break; }
+    }
+    centers.push([...pixels[picked]]);
+  }
+
+  // Lloyd iterasyonları (değişmedi)
+  for(let it=0;it<iters;it++){
+    const clusters=Array.from({length:k},()=>[]);
+    pixels.forEach(p=>{
+      let best=0,bd=Infinity;
+      centers.forEach((c,i)=>{ const d=(p[0]-c[0])**2+(p[1]-c[1])**2+(p[2]-c[2])**2; if(d<bd){bd=d;best=i;} });
+      clusters[best].push(p);
+    });
+    const nc=clusters.map((cl,i)=>{
+      if(!cl.length) return centers[i];
+      return [Math.round(cl.reduce((s,p)=>s+p[0],0)/cl.length),Math.round(cl.reduce((s,p)=>s+p[1],0)/cl.length),Math.round(cl.reduce((s,p)=>s+p[2],0)/cl.length)];
+    });
+    let changed=false;
+    nc.forEach((c,i)=>{ if(c[0]!==centers[i][0]||c[1]!==centers[i][1]||c[2]!==centers[i][2]) changed=true; });
+    centers=nc; if(!changed) break;
+  }
+  return centers;
+}
+
+function mapToPalette(data, palette) {
+  const out=new Uint8ClampedArray(data.length);
+  for(let i=0;i<data.length;i+=4){
+    let best=0,bd=Infinity;
+    palette.forEach((c,ci)=>{ const d=(data[i]-c[0])**2+(data[i+1]-c[1])**2+(data[i+2]-c[2])**2; if(d<bd){bd=d;best=ci;} });
+    out[i]=palette[best][0];out[i+1]=palette[best][1];out[i+2]=palette[best][2];out[i+3]=data[i+3];
+  }
+  return out;
+}
+
+function rgbHex(r,g,b){ return '#'+[r,g,b].map(v=>v.toString(16).padStart(2,'0')).join(''); }
+
+// ── PIXELATE ──────────────────────────────────────────────────
+function getSourceData() {
+  if(colorData) return colorData;
+  if(origImg) return getOrigData();
+  alert('Önce görsel yükleyin.');
+  return null;
+}
+
+function processPixelate() {
+  const src = getSourceData();
+  if(!src) return;
+  const W = parseInt(document.getElementById('px-w').value);
+  const H = parseInt(document.getElementById('px-h').value);
+  const sW = src.width, sH = src.height;
+  const sData = src.data;
+  
+  const fitMode = document.getElementById('c-fitMode')?.value || 'stretch';
+  let scaleX = W / sW;
+  let scaleY = H / sH;
+  let scale = 1;
+  let offsetX = 0;
+  let offsetY = 0;
+
+  if (fitMode === 'cover') {
+    scale = Math.max(scaleX, scaleY);
+    offsetX = (sW * scale - W) / 2;
+    offsetY = (sH * scale - H) / 2;
+  } else if (fitMode === 'contain') {
+    scale = Math.min(scaleX, scaleY);
+    offsetX = (sW * scale - W) / 2;
+    offsetY = (sH * scale - H) / 2;
+  } else if (fitMode === 'integer') {
+    let minScale = Math.min(scaleX, scaleY);
+    if (minScale >= 1) scale = Math.floor(minScale);
+    else scale = 1 / Math.ceil(1 / minScale);
+    offsetX = (sW * scale - W) / 2;
+    offsetY = (sH * scale - H) / 2;
+  }
+
+  const out = new Uint8ClampedArray(W * H * 4);
+  for(let y=0;y<H;y++){
+    for(let x=0;x<W;x++){
+      let s_left, s_right, s_top, s_bottom;
+      if (fitMode === 'stretch') {
+        s_left = x * sW / W;
+        s_right = (x + 1) * sW / W;
+        s_top = y * sH / H;
+        s_bottom = (y + 1) * sH / H;
+      } else {
+        s_left = (x + offsetX) / scale;
+        s_right = (x + 1 + offsetX) / scale;
+        s_top = (y + offsetY) / scale;
+        s_bottom = (y + 1 + offsetY) / scale;
+      }
+      
+      const di = (y * W + x) * 4;
+
+      if (s_right <= 0 || s_left >= sW || s_bottom <= 0 || s_top >= sH) {
+        out[di]=255; out[di+1]=255; out[di+2]=255; out[di+3]=255;
+        continue;
+      }
+
+      const startX = Math.max(0, Math.floor(s_left));
+      const endX = Math.min(sW - 1, Math.floor(s_right));
+      const startY = Math.max(0, Math.floor(s_top));
+      const endY = Math.min(sH - 1, Math.floor(s_bottom));
+
+      const scores = new Map();
+      let bestWeight = -1;
+      let bestR = 255, bestG = 255, bestB = 255;
+
+      const cx = Math.floor((s_left + s_right) / 2);
+      const cy = Math.floor((s_top + s_bottom) / 2);
+
+      for (let sy = startY; sy <= endY; sy++) {
+        let overlapY = Math.max(0, Math.min(s_bottom, sy + 1) - Math.max(s_top, sy));
+        if (overlapY <= 0) continue;
+        const rowBase = sy * sW * 4;
+        
+        for (let sx = startX; sx <= endX; sx++) {
+          let overlapX = Math.max(0, Math.min(s_right, sx + 1) - Math.max(s_left, sx));
+          let weight = overlapX * overlapY;
+          if (weight <= 0) continue;
+
+          if (sx === cx && sy === cy) {
+             weight *= 1.5;
+          }
+
+          const si = rowBase + sx * 4;
+          const r = sData[si], g = sData[si+1], b = sData[si+2];
+          const key = (r << 16) | (g << 8) | b;
+          
+          const newWeight = (scores.get(key) || 0) + weight;
+          scores.set(key, newWeight);
+          
+          if (newWeight > bestWeight) {
+             bestWeight = newWeight;
+             bestR = r; bestG = g; bestB = b;
+          }
+        }
+      }
+
+      out[di]=bestR; out[di+1]=bestG; out[di+2]=bestB; out[di+3]=255;
+    }
+  }
+
+  const c = document.getElementById('c-proc');
+  c.width=W; c.height=H;
+  const ctx=c.getContext('2d');
+  const id=ctx.createImageData(W,H);
+  id.data.set(out); ctx.putImageData(id,0,0);
+  procData=id;
+
+  show('c-proc'); hide('ph-proc');
+  show('dl-png'); show('dl-bmp'); show('size-stats'); show('pix-next');
+  document.getElementById('s-pw').textContent=W+'px';
+  document.getElementById('s-ph').textContent=H+'px';
+  document.getElementById('s-tot').textContent=(W*H).toLocaleString('tr-TR');
+
+  // Karşılaştırma viewer: pikselleri büyüterek çiz + grid çizgileri ekle
+  const CELL = Math.max(4, Math.min(16, Math.floor(2000 / Math.max(W, H))));
+  const cp=document.getElementById('cv-proc');
+  cp.width=W*CELL; cp.height=H*CELL;
+  const cpCtx=cp.getContext('2d');
+  // Her pikseli CELL×CELL kare olarak çiz
+  for(let y=0;y<H;y++){
+    for(let x=0;x<W;x++){
+      const di=(y*W+x)*4;
+      cpCtx.fillStyle=`rgb(${out[di]},${out[di+1]},${out[di+2]})`;
+      cpCtx.fillRect(x*CELL, y*CELL, CELL, CELL);
+    }
+  }
+  // Grid çizgileri
+  cpCtx.strokeStyle='rgba(0,0,0,0.15)';
+  cpCtx.lineWidth=0.5;
+  for(let x=0;x<=W;x++){ cpCtx.beginPath(); cpCtx.moveTo(x*CELL,0); cpCtx.lineTo(x*CELL,H*CELL); cpCtx.stroke(); }
+  for(let y=0;y<=H;y++){ cpCtx.beginPath(); cpCtx.moveTo(0,y*CELL); cpCtx.lineTo(W*CELL,y*CELL); cpCtx.stroke(); }
+  document.getElementById('info-proc').textContent=W+'×'+H+'px (hücre: '+CELL+'px)';
+  hide('ph-vp-proc');
+  fitCanvas('proc');
+
+  markDone(2);
+}
+
+// ── TARAK / ATKI ──────────────────────────────────────────────
+function setPreset(t,a){ document.getElementById('c-tarak').value=t; document.getElementById('c-atki').value=a; }
+
+function calcPixels() {
+  const en  = parseFloat(document.getElementById('c-en').value);
+  const boy = parseFloat(document.getElementById('c-boy').value);
+  const tar = parseFloat(document.getElementById('c-tarak').value);
+  const atk = parseFloat(document.getElementById('c-atki').value);
+  if(!en||!boy||!tar||!atk){
+    alert('Lütfen tüm alanları doldurun.');
+    return;
+  }
+  const pW=Math.round(en*tar), pH=Math.round(boy*atk);
+  calcRes={w:pW,h:pH};
+  const cT=(1/tar).toFixed(3), cA=(1/atk).toFixed(3);
+  document.getElementById('calc-result').innerHTML=`
+    <div class="formula">
+      <strong>En Pikseli:</strong> ${en} cm × ${tar} tarak = <strong>${pW} piksel</strong><br>
+      <strong>Boy Pikseli:</strong> ${boy} cm × ${atk} atkı = <strong>${pH} piksel</strong>
+    </div>
+    <div class="two-col" style="margin-bottom:12px;">
+      <div class="stat-box"><div class="val">${cT} cm</div><div class="lbl">1 tarak ilmeği (10 piksel)</div></div>
+      <div class="stat-box"><div class="val">${cA} cm</div><div class="lbl">1 atkı ilmeği (10 piksel)</div></div>
+    </div>
+    <button class="gbtn gbtn-teal" onclick="applyCalcSize()" style="width:100%;">Yeniden Pikselleştir</button>
+  `;
+
+  // Auto-apply: boyutları ayarla ve pikselleştir
+  document.getElementById('px-w').value = pW;
+  document.getElementById('px-h').value = pH;
+  processPixelate();
+  showToast('Pikselleştirme tamamlandı — Adım 4\'e geçebilirsiniz');
+}
+
+function applyCalcSize() {
+  if(!calcRes) return;
+  document.getElementById('px-w').value=calcRes.w;
+  document.getElementById('px-h').value=calcRes.h;
+  processPixelate();
+}
+
+// ── ZOOM + PAN VIEWER ────────────────────────────────────────
+const vpState = { orig:{scale:1,ox:0,oy:0}, proc:{scale:1,ox:0,oy:0} };
+let syncEnabled = true;
+
+function fitCanvas(side) {
+  const vp=document.getElementById('vp-'+side);
+  const cv=document.getElementById('cv-'+side);
+  if(!cv.width) return;
+  const vw=vp.clientWidth, vh=vp.clientHeight;
+  const scale=Math.min(vw/cv.width, vh/cv.height)*0.95;
+  vpState[side]={ scale, ox:(vw-cv.width*scale)/2, oy:(vh-cv.height*scale)/2 };
+  applyTransform(side); updateZoomLabel();
+}
+
+function applyTransform(side) {
+  const cv=document.getElementById('cv-'+side);
+  const s=vpState[side];
+  cv.style.transform=`translate(${s.ox}px,${s.oy}px) scale(${s.scale})`;
+}
+
+function updateZoomLabel() {
+  // Orijinal görselin görsel-uzay yüzdesini gösterir (1 orijinal piksel = scale ekran pikseli)
+  const cv = document.getElementById('cv-orig');
+  if (!cv || !cv.width) { document.getElementById('zoom-label').textContent='%100'; return; }
+  document.getElementById('zoom-label').textContent='%'+Math.round(vpState['orig'].scale*100);
+}
+
+function zoomBoth(factor) {
+  ['orig','proc'].forEach(side=>{
+    const vp=document.getElementById('vp-'+side);
+    const cv=document.getElementById('cv-'+side);
+    if(!cv.width) return;
+    const s=vpState[side], ns=Math.max(0.02,Math.min(80,s.scale*factor));
+    const vw=vp.clientWidth,vh=vp.clientHeight;
+    // Viewport merkezini normalize görsel noktasında sabitle
+    const nx = (vw/2 - s.ox) / s.scale / cv.width;
+    const ny = (vh/2 - s.oy) / s.scale / cv.height;
+    s.ox = vw/2 - nx * cv.width * ns;
+    s.oy = vh/2 - ny * cv.height * ns;
+    s.scale = ns; applyTransform(side);
+  });
+  updateZoomLabel();
+}
+
+function resetZoom(){ fitCanvas('orig'); fitCanvas('proc'); }
+
+function toggleSync() {
+  syncEnabled=!syncEnabled;
+  const box=document.getElementById('sync-box');
+  box.style.borderColor=syncEnabled?'var(--gold)':'var(--border-strong)';
+  box.style.background=syncEnabled?'rgba(240,201,118,0.25)':'transparent';
+}
+
+function setupViewport(side) {
+  const vp=document.getElementById('vp-'+side);
+  const other=side==='orig'?'proc':'orig';
+  let dragging=false,lastX=0,lastY=0;
+
+  vp.addEventListener('wheel',e=>{
+    e.preventDefault();
+    const cv=document.getElementById('cv-'+side); if(!cv.width) return;
+    const rect=vp.getBoundingClientRect();
+    const mx=e.clientX-rect.left, my=e.clientY-rect.top;
+    const factor=e.deltaY<0?1.15:1/1.15;
+    const s=vpState[side];
+    // Görsel uzayında imlecin altındaki nokta (0..1)
+    const nx = (mx - s.ox) / s.scale / cv.width;
+    const ny = (my - s.oy) / s.scale / cv.height;
+    const ns = Math.max(0.02, Math.min(80, s.scale*factor));
+    // Zoom-to-cursor: aynı normalize nokta aynı viewport noktasında kalsın
+    s.ox = mx - nx * cv.width * ns;
+    s.oy = my - ny * cv.height * ns;
+    s.scale = ns;
+    applyTransform(side);
+    if(syncEnabled){
+      const so=vpState[other], cvO=document.getElementById('cv-'+other);
+      if(cvO.width){
+        const ovp=document.getElementById('vp-'+other), rectO=ovp.getBoundingClientRect();
+        // İmlecin orantısal konumunu diğer viewporta taşı
+        const mxO = mx / rect.width * rectO.width;
+        const myO = my / rect.height * rectO.height;
+        // Scale'i görsel dpi'ye göre eşitle (farklı piksel boyutları dikkate alınır)
+        const nsO = ns * (cv.width / cvO.width);
+        // Aynı normalize noktayı aynı viewport noktasına sabitle
+        so.ox = mxO - nx * cvO.width * nsO;
+        so.oy = myO - ny * cvO.height * nsO;
+        so.scale = nsO;
+        applyTransform(other);
+      }
+    }
+    updateZoomLabel();
+  },{passive:false});
+
+  vp.addEventListener('mousedown',e=>{ dragging=true; lastX=e.clientX; lastY=e.clientY; vp.style.cursor='grabbing'; });
+  document.addEventListener('mousemove',e=>{
+    if(!dragging) return;
+    const dx=e.clientX-lastX, dy=e.clientY-lastY; lastX=e.clientX; lastY=e.clientY;
+    vpState[side].ox+=dx; vpState[side].oy+=dy; applyTransform(side);
+    if(syncEnabled){
+      const cvA=document.getElementById('cv-'+side);
+      const cvB=document.getElementById('cv-'+other);
+      if(cvA && cvB && cvA.width && cvB.width){
+        // Görsel uzayda aynı kayma: piksel farkını scale ile normalize et
+        const rxA = vpState[side].scale, rxB = vpState[other].scale;
+        // Aynı görsel-alanı kayması için: dx_B = dx_A * (scale_B * cvB.w) / (scale_A * cvA.w)
+        const sx = (rxB * cvB.width) / (rxA * cvA.width);
+        const sy = (rxB * cvB.height) / (rxA * cvA.height);
+        vpState[other].ox += dx * sx; vpState[other].oy += dy * sy;
+        applyTransform(other);
+      }
+    }
+  });
+  document.addEventListener('mouseup',()=>{ if(dragging){ dragging=false; vp.style.cursor='grab'; } });
+
+  let ltx=0,lty=0,lpd=0;
+  vp.addEventListener('touchstart',e=>{
+    if(e.touches.length===1){ ltx=e.touches[0].clientX; lty=e.touches[0].clientY; }
+    else if(e.touches.length===2) lpd=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);
+  },{passive:true});
+  vp.addEventListener('touchmove',e=>{
+    e.preventDefault();
+    if(e.touches.length===1){
+      const dx=e.touches[0].clientX-ltx,dy=e.touches[0].clientY-lty; ltx=e.touches[0].clientX; lty=e.touches[0].clientY;
+      vpState[side].ox+=dx; vpState[side].oy+=dy; applyTransform(side);
+      if(syncEnabled){ vpState[other].ox+=dx; vpState[other].oy+=dy; applyTransform(other); }
+    } else if(e.touches.length===2){
+      const d=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);
+      const f=d/lpd; lpd=d;
+      const s=vpState[side]; s.scale=Math.max(0.1,Math.min(40,s.scale*f)); applyTransform(side);
+      if(syncEnabled){ vpState[other].scale=s.scale; applyTransform(other); }
+      updateZoomLabel();
+    }
+  },{passive:false});
+}
+
+setupViewport('orig');
+setupViewport('proc');
+
+// ── HEATMAP ───────────────────────────────────────────────────
+function generateHeatmap() {
+  const src = procData || colorData || getOrigData();
+  if(!src){ alert('Önce pikselleştirme yapın.'); return; }
+  const ph = document.getElementById('ph-heat');
+  ph.textContent = 'Oluşturuluyor…';
+  ph.style.display = 'flex';
+  hide('c-heat');
+  // Yield bir frame — UI loading göstersin, sonra hesapla
+  requestAnimationFrame(() => setTimeout(() => {
+    const blur=parseInt(document.getElementById('h-blur').value);
+    const w=src.width,h=src.height,d=src.data;
+    const intensity=new Float32Array(w*h);
+    for(let i=0;i<d.length;i+=4){
+      const r=d[i],g=d[i+1],b=d[i+2];
+      const lum=(0.299*r+0.587*g+0.114*b)/255;
+      const mx=Math.max(r,g,b),mn=Math.min(r,g,b);
+      const sat=mx===0?0:(mx-mn)/mx;
+      intensity[i/4]=(1-lum)*0.55+sat*0.45;
+    }
+    const blurred=boxBlur(intensity,w,h,blur);
+    let lo=Infinity,hi=-Infinity;
+    for(let i=0;i<blurred.length;i++){ const v=blurred[i]; if(v<lo)lo=v; if(v>hi)hi=v; }
+    const rng=hi-lo||1;
+    const hc=document.getElementById('c-heat');
+    hc.width=w; hc.height=h;
+    const hctx=hc.getContext('2d');
+    const hid=hctx.createImageData(w,h);
+    for(let i=0;i<blurred.length;i++){
+      const t=(blurred[i]-lo)/rng;
+      const [r,g,b]=heatColor(t);
+      hid.data[i*4]=r;hid.data[i*4+1]=g;hid.data[i*4+2]=b;hid.data[i*4+3]=255;
+    }
+    hctx.putImageData(hid,0,0);
+    show('c-heat'); hide('ph-heat');
+    show('heat-legend'); show('heat-note');
+    showToast('Isı haritası hazır');
+  }, 16));
+}
+
+function heatColor(t){
+  const stops=[[4,44,83],[29,158,117],[239,159,39],[226,75,74],[255,255,255]];
+  const n=stops.length-1;
+  const i=Math.min(Math.floor(t*n),n-1), f=t*n-i;
+  const a=stops[i],b=stops[i+1];
+  return [Math.round(a[0]+(b[0]-a[0])*f),Math.round(a[1]+(b[1]-a[1])*f),Math.round(a[2]+(b[2]-a[2])*f)];
+}
+
+// Separable box blur with running sum — O(n) her piksel başına sabit iş
+function boxBlur(data, w, h, r) {
+  const tmp = new Float32Array(w*h);
+  const out = new Float32Array(w*h);
+  // Yatay geçiş
+  for (let y=0; y<h; y++) {
+    const row = y*w;
+    let sum=0, cnt=0;
+    for (let x=0; x<=r && x<w; x++) { sum += data[row+x]; cnt++; }
+    for (let x=0; x<w; x++) {
+      tmp[row+x] = sum/cnt;
+      if (x-r >= 0) { sum -= data[row+x-r]; cnt--; }
+      if (x+r+1 < w) { sum += data[row+x+r+1]; cnt++; }
+    }
+  }
+  // Dikey geçiş
+  for (let x=0; x<w; x++) {
+    let sum=0, cnt=0;
+    for (let y=0; y<=r && y<h; y++) { sum += tmp[y*w+x]; cnt++; }
+    for (let y=0; y<h; y++) {
+      out[y*w+x] = sum/cnt;
+      if (y-r >= 0) { sum -= tmp[(y-r)*w+x]; cnt--; }
+      if (y+r+1 < h) { sum += tmp[(y+r+1)*w+x]; cnt++; }
+    }
+  }
+  return out;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   ▼▼▼  YENİ — SABİT PALET MODU (Anti-Aliasing Temizleyici)  ▼▼▼
+   Mevcut hiçbir fonksiyona dokunmaz. mapToPalette() ve colorData
+   global'lerini kullanır. Snap sonrası colorData'yı günceller, böylece
+   processPixelate() bir sonraki çağrıda temiz kaynaktan üretir.
+   ═══════════════════════════════════════════════════════════════ */
+
+function importPaletteFromReducer() {
+  const hexes = [...document.querySelectorAll('#color-list .color-hex')].map(e => e.textContent);
+  if(!hexes.length) {
+    showToast('Önce renk indirgemesini uygulayın');
+    return;
+  }
+  renderFixedPalette(hexes);
+  document.getElementById('snap-btn').disabled = false;
+  showToast(hexes.length + ' renk içeri alındı');
+}
+
+function addPaletteSlot() {
+  const current = [...document.querySelectorAll('#fixed-palette-list input.fp-hex')]
+    .map(i => i.value);
+  current.push('#ffffff');
+  renderFixedPalette(current);
+  document.getElementById('snap-btn').disabled = false;
+}
+
+function clearFixedPalette() {
+  document.getElementById('fixed-palette-list').innerHTML =
+    '<div class="fp-empty">Önce renk indirgemesini yapın, sonra <strong>"Mevcut Paleti İçeri Al"</strong> tuşuna basın. İstemediğiniz renkleri × ile silebilir, hex değerlerini elle düzenleyebilirsiniz.</div>';
+  document.getElementById('snap-btn').disabled = true;
+  document.getElementById('snap-result').innerHTML = '';
+}
+
+function renderFixedPalette(hexes) {
+  const list = document.getElementById('fixed-palette-list');
+  list.innerHTML = '';
+  hexes.forEach(hex => {
+    const el = document.createElement('div');
+    el.className = 'fp-item';
+    el.innerHTML = `
+      <div class="fp-dot" style="background:${hex};" title="Renk seçici aç"></div>
+      <input type="text" class="fp-hex" value="${hex}" maxlength="7">
+      <button class="fp-del" title="Sil">×</button>
+    `;
+    list.appendChild(el);
+
+    const dot = el.querySelector('.fp-dot');
+    const inp = el.querySelector('.fp-hex');
+    const del = el.querySelector('.fp-del');
+
+    inp.addEventListener('input', () => {
+      const v = inp.value.trim();
+      if(/^#[0-9a-fA-F]{6}$/.test(v)) dot.style.background = v;
+    });
+
+    dot.addEventListener('click', () => {
+      const cp = document.createElement('input');
+      cp.type = 'color';
+      cp.value = /^#[0-9a-fA-F]{6}$/.test(inp.value) ? inp.value : '#ffffff';
+      cp.style.position = 'absolute'; cp.style.opacity = '0';
+      cp.style.left = '-9999px';
+      document.body.appendChild(cp);
+      cp.addEventListener('change', () => {
+        inp.value = cp.value;
+        dot.style.background = cp.value;
+        cp.remove();
+      });
+      cp.click();
+    });
+
+    del.addEventListener('click', () => {
+      el.remove();
+      const remaining = list.querySelectorAll('input.fp-hex').length;
+      if(!remaining) clearFixedPalette();
+    });
+  });
+}
+
+function applyFixedPalette() {
+  const hexes = [...document.querySelectorAll('#fixed-palette-list input.fp-hex')]
+    .map(i => i.value.trim())
+    .filter(h => /^#[0-9a-fA-F]{6}$/.test(h));
+
+  if(!hexes.length) { showToast('Geçerli hex renk yok'); return; }
+
+  // Snap kaynağı: önce mevcut colorData (k-means çıktısı), yoksa orijinal
+  const src = colorData || getOrigData();
+  if(!src) { showToast('Önce görsel yükleyin'); return; }
+
+  // Hex → RGB palette (mevcut mapToPalette ile uyumlu format)
+  const palette = hexes.map(h => [
+    parseInt(h.substr(1,2), 16),
+    parseInt(h.substr(3,2), 16),
+    parseInt(h.substr(5,2), 16)
+  ]);
+
+  // Mevcut mapToPalette() fonksiyonunu kullan — her piksel en yakın renge snap
+  const out = mapToPalette(src.data, palette);
+
+  // c-col canvas'ına yaz (Adım 2 önizleme)
+  const c = document.getElementById('c-col');
+  c.width = src.width; c.height = src.height;
+  const ctx = c.getContext('2d');
+  const id = ctx.createImageData(src.width, src.height);
+  id.data.set(out);
+  ctx.putImageData(id, 0, 0);
+
+  // KRİTİK: colorData'yı güncelle — processPixelate() bunu kaynak alacak
+  colorData = id;
+
+  // Adım 3 önizleme canvas'ına da yaz
+  const cp = document.getElementById('c-src-prev');
+  cp.width = src.width; cp.height = src.height;
+  cp.getContext('2d').putImageData(id, 0, 0);
+
+  show('c-col'); hide('ph-col');
+  show('dl-col'); show('color-next');
+  show('c-src-prev'); hide('ph-src-prev');
+
+  // Snap sonrası gerçek renk dağılımı
+  const counts = {};
+  for(let i=0; i<out.length; i+=4) {
+    const h = rgbHex(out[i], out[i+1], out[i+2]);
+    counts[h] = (counts[h] || 0) + 1;
+  }
+  const total = Object.values(counts).reduce((a,b)=>a+b, 0);
+  const sorted = Object.entries(counts).sort((a,b) => b[1]-a[1]);
+
+  // Üst Renk Paleti listesini snap sonucu ile güncelle
+  const upList = document.getElementById('color-list');
+  upList.innerHTML = '';
+  sorted.forEach(([hex, cnt]) => {
+    const pct = ((cnt/total)*100).toFixed(1);
+    const el = document.createElement('div');
+    el.className = 'color-item';
+    el.title = 'Kopyala: ' + hex;
+    el.innerHTML = `<div class="color-dot" style="background:${hex}"></div><span class="color-hex">${hex}</span><span class="color-pct">${pct}%</span><span class="copy-tag">kopyala</span>`;
+    el.onclick = () => { navigator.clipboard.writeText(hex); showToast('Kopyalandı: '+hex); };
+    upList.appendChild(el);
+  });
+
+  document.getElementById('snap-result').innerHTML = `
+    <div class="formula" style="margin-bottom:0;">
+      ✓ <strong>${sorted.length}</strong> renk başarıyla snap'lendi · Toplam <strong>${total.toLocaleString('tr-TR')}</strong> piksel · Anti-aliasing ara tonları temizlendi · Pikselleştirme kaynağı güncellendi.
+    </div>
+  `;
+
+  markDone(1);
+  const lbl = document.getElementById('pix-source-label');
+  if(lbl) lbl.textContent = 'sabit palete snap\'lenmiş görsel';
+
+  showToast('Snap tamamlandı — temiz palet hazır');
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   ▲▲▲  SABİT PALET MODU SONU  ▲▲▲
+   ═══════════════════════════════════════════════════════════════ */
+
+/* ═══════════════════════════════════════════════════════════════
+   ▼▼▼  KARTON ÖLÇEKLENDİRİCİ (Bağımsız Araç)  ▼▼▼
+   Hazır karton BMP/PNG'yi farklı ebada ölçekler.
+   Mode-filter (majority vote) algoritması: her çıktı pikseli için
+   kaynaktaki ilgili alanın en sık görünen rengini seçer → palet
+   korunur, yeni ara renk sızmaz, ince çizgiler atlamaz.
+   Ana akıştan (origImg/colorData/procData) bağımsız kendi state'ini
+   tutar: rsState.
+   ═══════════════════════════════════════════════════════════════ */
+
+const rsState = {
+  img: null,          // yüklenen HTMLImageElement
+  srcImageData: null, // orijinal ImageData
+  outCanvas: null,    // ölçeklenmiş çıktı canvas referansı
+  mode: 'px'          // 'px' veya 'cm'
+};
+
+function toggleRescaler() {
+  const panel = document.getElementById('rescaler-panel');
+  const bar = document.getElementById('rescaler-bar');
+  const open = panel.style.display !== 'none';
+  panel.style.display = open ? 'none' : 'block';
+  bar.classList.toggle('open', !open);
+}
+
+function rsSetMode(mode) {
+  rsState.mode = mode;
+  document.getElementById('rs-mode-px').classList.toggle('active', mode === 'px');
+  document.getElementById('rs-mode-cm').classList.toggle('active', mode === 'cm');
+  document.getElementById('rs-form-px').style.display = mode === 'px' ? 'block' : 'none';
+  document.getElementById('rs-form-cm').style.display = mode === 'cm' ? 'block' : 'none';
+  if(mode === 'cm') rsUpdateCalcPreview();
+}
+
+function rsUpdateCalcPreview() {
+  const en = parseFloat(document.getElementById('rs-en').value) || 0;
+  const boy = parseFloat(document.getElementById('rs-boy').value) || 0;
+  const tarak = parseFloat(document.getElementById('rs-tarak').value) || 0;
+  const atki = parseFloat(document.getElementById('rs-atki').value) || 0;
+  const w = Math.round(en * tarak);
+  const h = Math.round(boy * atki);
+  document.getElementById('rs-calc-prev').innerHTML = `Hedef piksel: <strong>${w} × ${h}</strong>`;
+}
+
+// cm form değişikliklerinde önizleme güncelle
+['rs-en','rs-boy','rs-tarak','rs-atki'].forEach(id => {
+  const el = document.getElementById(id);
+  if(el) el.addEventListener('input', rsUpdateCalcPreview);
+});
+
+// Piksel modunda en/boy kilit
+document.getElementById('rs-lock').addEventListener('change', () => {
+  if(document.getElementById('rs-lock').checked && rsState.img) {
+    const tw = parseInt(document.getElementById('rs-tw').value) || rsState.img.width;
+    const ratio = rsState.img.width / rsState.img.height;
+    document.getElementById('rs-th').value = Math.round(tw / ratio);
+  }
+});
+document.getElementById('rs-tw').addEventListener('input', () => {
+  if(document.getElementById('rs-lock').checked && rsState.img) {
+    const tw = parseInt(document.getElementById('rs-tw').value) || 0;
+    const ratio = rsState.img.width / rsState.img.height;
+    document.getElementById('rs-th').value = Math.round(tw / ratio);
+  }
+});
+document.getElementById('rs-th').addEventListener('input', () => {
+  if(document.getElementById('rs-lock').checked && rsState.img) {
+    const th = parseInt(document.getElementById('rs-th').value) || 0;
+    const ratio = rsState.img.width / rsState.img.height;
+    document.getElementById('rs-tw').value = Math.round(th * ratio);
+  }
+});
+
+// Dosya yükleme
+document.getElementById('rs-file').addEventListener('change', e => {
+  if(e.target.files[0]) rsLoadFile(e.target.files[0]);
+});
+(function(){
+  const uz = document.getElementById('rs-upload');
+  uz.addEventListener('dragover', e => { e.preventDefault(); uz.classList.add('drag'); });
+  uz.addEventListener('dragleave', () => uz.classList.remove('drag'));
+  uz.addEventListener('drop', e => {
+    e.preventDefault(); uz.classList.remove('drag');
+    if(e.dataTransfer.files[0]) rsLoadFile(e.dataTransfer.files[0]);
+  });
+})();
+
+function rsLoadFile(file) {
+  const reader = new FileReader();
+  reader.onload = ev => {
+    const img = new Image();
+    img.onload = () => {
+      rsState.img = img;
+
+      // Kaynak canvas'a çiz ve ImageData al
+      const tmp = document.createElement('canvas');
+      tmp.width = img.width; tmp.height = img.height;
+      tmp.getContext('2d').drawImage(img, 0, 0);
+      rsState.srcImageData = tmp.getContext('2d').getImageData(0, 0, img.width, img.height);
+
+      // Önizleme canvas
+      const c = document.getElementById('rs-c-src');
+      c.width = img.width; c.height = img.height;
+      c.getContext('2d').drawImage(img, 0, 0);
+      c.style.display = 'block';
+      document.getElementById('rs-ph-src').style.display = 'none';
+
+      // Benzersiz palet rengi say
+      const d = rsState.srcImageData.data;
+      const colors = new Set();
+      for(let i=0; i<d.length; i+=4) {
+        colors.add((d[i]<<16) | (d[i+1]<<8) | d[i+2]);
+      }
+
+      // Bilgi kutuları
+      document.getElementById('rs-sw').textContent = img.width;
+      document.getElementById('rs-sh').textContent = img.height;
+      document.getElementById('rs-sc').textContent = colors.size.toLocaleString('tr-TR');
+      document.getElementById('rs-sr').textContent = (img.width/img.height).toFixed(3);
+      document.getElementById('rs-info').style.display = 'block';
+
+      // Default hedef = kaynak boyutu
+      document.getElementById('rs-tw').value = img.width;
+      document.getElementById('rs-th').value = img.height;
+
+      // Apply butonu aktif
+      document.getElementById('rs-apply-btn').disabled = false;
+
+      showToast('Karton yüklendi — ' + img.width + '×' + img.height + ', ' + colors.size + ' renk');
+    };
+    img.src = ev.target.result;
+  };
+  reader.readAsDataURL(file);
+}
+
+function rsLineArtifactRemover(data, w, h) {
+  const out = new Uint8ClampedArray(data);
+  const keyAt = (src, x, y) => {
+    if(x < 0 || x >= w || y < 0 || y >= h) return -1;
+    const i = (y * w + x) * 4;
+    return (src[i] << 16) | (src[i+1] << 8) | src[i+2];
+  };
+  const colorFromKey = (k) => [(k >> 16) & 0xff, (k >> 8) & 0xff, k & 0xff];
+
+  let fixed = 0;
+
+  // Yatay çizgiler
+  for(let y = 2; y < h - 2; y++) {
+    for(let x = 1; x < w - 1; x++) {
+      const c = keyAt(data, x, y);
+      let hasSame = false;
+      for(let dy = -1; dy <= 1; dy++) {
+        for(let dx = -1; dx <= 1; dx++) {
+          if(dx === 0 && dy === 0) continue;
+          if(keyAt(data, x + dx, y + dy) === c) { hasSame = true; break; }
+        }
+        if(hasSame) break;
+      }
+      if(hasSame) continue;
+
+      const up1 = keyAt(data, x, y - 1);
+      const down1 = keyAt(data, x, y + 1);
+      const up2 = keyAt(data, x, y - 2);
+      const down2 = keyAt(data, x, y + 2);
+
+      if(up1 === down1 && up1 !== c && up1 !== -1) {
+        if(up2 === down2 && up2 === up1) {
+          const left = keyAt(data, x - 1, y);
+          const right = keyAt(data, x + 1, y);
+          if(left === up1 || right === up1) {
+            const [r, g, b] = colorFromKey(up1);
+            const i = (y * w + x) * 4;
+            out[i] = r; out[i+1] = g; out[i+2] = b;
+            fixed++;
+          }
+        }
+      }
+    }
+  }
+
+  // Dikey çizgiler
+  for(let y = 1; y < h - 1; y++) {
+    for(let x = 2; x < w - 2; x++) {
+      const c = keyAt(data, x, y);
+      let hasSame = false;
+      for(let dy = -1; dy <= 1; dy++) {
+        for(let dx = -1; dx <= 1; dx++) {
+          if(dx === 0 && dy === 0) continue;
+          if(keyAt(data, x + dx, y + dy) === c) { hasSame = true; break; }
+        }
+        if(hasSame) break;
+      }
+      if(hasSame) continue;
+
+      const left1 = keyAt(data, x - 1, y);
+      const right1 = keyAt(data, x + 1, y);
+      const left2 = keyAt(data, x - 2, y);
+      const right2 = keyAt(data, x + 2, y);
+
+      if(left1 === right1 && left1 !== c && left1 !== -1) {
+        if(left2 === right2 && left2 === left1) {
+          const up = keyAt(data, x, y - 1);
+          const down = keyAt(data, x, y + 1);
+          if(up === left1 || down === left1) {
+            const [r, g, b] = colorFromKey(left1);
+            const i = (y * w + x) * 4;
+            out[i] = r; out[i+1] = g; out[i+2] = b;
+            fixed++;
+          }
+        }
+      }
+    }
+  }
+
+  console.log('[LineArtifactRemover] ' + fixed + ' piksel düzeltildi');
+  return out;
+}
+
+function rsApply() {
+  if(!rsState.srcImageData) { showToast('Önce karton dosyasını yükleyin'); return; }
+
+  let tW, tH;
+  if(rsState.mode === 'px') {
+    tW = parseInt(document.getElementById('rs-tw').value);
+    tH = parseInt(document.getElementById('rs-th').value);
+  } else {
+    const en = parseFloat(document.getElementById('rs-en').value);
+    const boy = parseFloat(document.getElementById('rs-boy').value);
+    const tarak = parseFloat(document.getElementById('rs-tarak').value);
+    const atki = parseFloat(document.getElementById('rs-atki').value);
+    if(!en || !boy || !tarak || !atki) { showToast('cm/tarak/atkı alanlarını doldurun'); return; }
+    tW = Math.round(en * tarak);
+    tH = Math.round(boy * atki);
+  }
+
+  if(!tW || !tH || tW < 2 || tH < 2) { showToast('Hedef boyut geçersiz'); return; }
+
+  document.getElementById('rs-ph-out').textContent = 'Ölçekleniyor...';
+  document.getElementById('rs-ph-out').style.display = 'flex';
+  document.getElementById('rs-c-out').style.display = 'none';
+
+  requestAnimationFrame(() => setTimeout(() => {
+    const fitMode = document.getElementById('rs-fitMode')?.value || 'coloraware';
+    const t0 = performance.now();
+
+    let out;
+    const sW = rsState.srcImageData.width;
+    const sH = rsState.srcImageData.height;
+    const sData = rsState.srcImageData.data;
+
+    if(fitMode === 'coloraware') {
+      out = rsColorAwareScale(sData, sW, sH, tW, tH);
+    } else if(fitMode === 'intelligent') {
+      out = rsIntelligentScale(rsState.srcImageData, tW, tH);
+    } else if(fitMode === 'geometric') {
+      const manualPeriod = parseInt(document.getElementById('rs-period')?.value) || 0;
+      const period = manualPeriod > 0 ? manualPeriod : Math.round(Math.min(sW, sH) / 4);
+      out = rsTileScale(sData, sW, sH, tW, tH, period, period);
+    } else if(fitMode === 'organic') {
+      out = rsOrganicScale(sData, sW, sH, tW, tH);
+    } else if(fitMode === 'detailed') {
+      out = rsTextureScale(sData, sW, sH, tW, tH);
+    } else if(fitMode === 'layout') {
+      out = rsSmartLayoutResize(rsState.srcImageData, tW, tH);
+    } else if(fitMode === 'stretch') {
+      out = rsModeFilterResize(rsState.srcImageData, tW, tH);
+    } else {
+      out = rsModeFilterResize(rsState.srcImageData, tW, tH);
+    }
+
+    const dt = Math.round(performance.now() - t0);
+
+    const smoothOn = document.getElementById('rs-smooth').checked;
+    if(smoothOn) {
+      const strength = document.querySelector('input[name="rs-smooth-strength"]:checked').value;
+      const res = rsStaircaseSmooth(out, tW, tH, strength);
+      out = res.data;
+    }
+
+    // Line Artifact Remover — her zaman çalıştır
+    out = rsLineArtifactRemover(out, tW, tH);
+
+    const smartRepairOn = document.getElementById('rs-smart-repair').checked;
+    if(smartRepairOn) {
+      out = rsSmartPatternRepair(out, tW, tH);
+    }
+
+    const c = document.getElementById('rs-c-out');
+    c.width = tW; c.height = tH;
+    const id = c.getContext('2d').createImageData(tW, tH);
+    id.data.set(out);
+    c.getContext('2d').putImageData(id, 0, 0);
+    c.style.display = 'block';
+    document.getElementById('rs-ph-out').style.display = 'none';
+    rsState.outCanvas = c;
+
+    const outColors = new Set();
+    for(let i = 0; i < out.length; i += 4) {
+      outColors.add((out[i] << 16) | (out[i+1] << 8) | out[i+2]);
+    }
+
+    const modeNames = {
+      'coloraware': 'Renk-Aware', 'intelligent': 'Otomatik',
+      'geometric': 'Geometrik Tile', 'organic': 'Organik Kenar',
+      'detailed': 'Detaylı Doku', 'stretch': 'Sündür',
+      'cover': 'Orantılı Kes', 'contain': 'Orantılı Sığdır',
+      'integer': 'Tamsayı', 'layout': 'Akıllı Dizgi'
+    };
+
+    document.getElementById('rs-out-info').textContent =
+      tW + '×' + tH + 'px · ' + outColors.size + ' renk · ' + (modeNames[fitMode] || fitMode) + ' (' + dt + 'ms)';
+    document.getElementById('rs-dl-row').hidden = false;
+
+    showToast('Ölçekleme: ' + tW + '×' + tH + ' · ' + outColors.size + ' renk');
+  }, 20));
+}
+
+// ═══════════════════════════════════════════════════════════════
+//  AKILLI DİZGİ (Smart Layout) — Motif Segmentation & Placement
+// ═══════════════════════════════════════════════════════════════
+
+/**
+ * Piksel anahtarı (key) işlemleri için yardımcılar
+ */
+function rsGetKey(data, w, x, y) {
+  const i = (y * w + x) * 4;
+  return (data[i] << 16) | (data[i + 1] << 8) | data[i + 2];
+}
+function rsSetKey(data, w, x, y, key) {
+  const i = (y * w + x) * 4;
+  data[i] = (key >> 16) & 255;
+  data[i + 1] = (key >> 8) & 255;
+  data[i + 2] = key & 255;
+  data[i + 3] = 255;
+}
+function rsMostFrequent(keys) {
+  const m = new Map();
+  let bestKey = keys[0], bestCount = 0;
+  for (const k of keys) {
+    m.set(k, (m.get(k) || 0) + 1);
+    if (m.get(k) > bestCount) {
+      bestCount = m.get(k);
+      bestKey = k;
+    }
+  }
+  return { key: bestKey, count: bestCount };
+}
+
+/**
+ * İnce detayları korur ve motif içindeki küçük (1-2px) boşlukları/delikleri kapatır.
+ */
+function rsThinFeatureRepair(inputData, w, h, bgKey = null) {
+  const out = new Uint8ClampedArray(inputData);
+  if (bgKey === null) {
+    const corners = [
+      rsGetKey(inputData, w, 0, 0),
+      rsGetKey(inputData, w, w - 1, 0),
+      rsGetKey(inputData, w, 0, h - 1),
+      rsGetKey(inputData, w, w - 1, h - 1)
+    ];
+    bgKey = rsMostFrequent(corners).key;
+  }
+
+  for (let y = 1; y < h - 1; y++) {
+    for (let x = 1; x < w - 1; x++) {
+      const c = rsGetKey(inputData, w, x, y);
+      // Sadece zemin rengi olan yerleri (delikleri) kontrol et
+      if (c !== bgKey) continue;
+
+      const n8 = [
+        rsGetKey(inputData, w, x - 1, y - 1), rsGetKey(inputData, w, x, y - 1), rsGetKey(inputData, w, x + 1, y - 1),
+        rsGetKey(inputData, w, x - 1, y),                                     rsGetKey(inputData, w, x + 1, y),
+        rsGetKey(inputData, w, x - 1, y + 1), rsGetKey(inputData, w, x, y + 1), rsGetKey(inputData, w, x + 1, y + 1)
+      ];
+
+      const fg = n8.filter(k => k !== bgKey);
+      if (fg.length < 4) continue; // Yeterli çevre motif yoksa atla
+
+      const { key: domKey, count: domCount } = rsMostFrequent(fg);
+      
+      const left  = rsGetKey(inputData, w, x - 1, y);
+      const right = rsGetKey(inputData, w, x + 1, y);
+      const up    = rsGetKey(inputData, w, x, y - 1);
+      const down  = rsGetKey(inputData, w, x, y + 1);
+
+      // Kök neden: Çizgi kopması veya gövde içi delik
+      const horizontalBridge = (left === domKey && right === domKey);
+      const verticalBridge   = (up === domKey && down === domKey);
+      const diagonal1Bridge  = (rsGetKey(inputData,w,x-1,y-1) === domKey && rsGetKey(inputData,w,x+1,y+1) === domKey);
+      const diagonal2Bridge  = (rsGetKey(inputData,w,x+1,y-1) === domKey && rsGetKey(inputData,w,x-1,y+1) === domKey);
+
+      const shouldFill = domCount >= 5 || horizontalBridge || verticalBridge || diagonal1Bridge || diagonal2Bridge;
+
+      if (shouldFill) {
+        rsSetKey(out, w, x, y, domKey);
+      }
+    }
+  }
+  return out;
+}
+
+/**
+ * Zemin rengini kenarlardaki en sık görülen renkten tespit eder.
+ * Resmin dört kenarındaki pikselleri tarar, en baskın rengi döndürür.
+ */
+function rsDetectBackground(sData, sW, sH) {
+  const counts = new Map();
+  const addPx = (x, y) => {
+    const i = (y * sW + x) * 4;
+    const key = (sData[i] << 16) | (sData[i+1] << 8) | sData[i+2];
+    counts.set(key, (counts.get(key) || 0) + 1);
+  };
+  // Üst ve alt kenarlar
+  for (let x = 0; x < sW; x++) { addPx(x, 0); addPx(x, sH - 1); }
+  // Sol ve sağ kenarlar
+  for (let y = 1; y < sH - 1; y++) { addPx(0, y); addPx(sW - 1, y); }
+
+  let bestKey = 0, bestCount = 0;
+  for (const [key, count] of counts) {
+    if (count > bestCount) { bestCount = count; bestKey = key; }
+  }
+  return { r: (bestKey >> 16) & 255, g: (bestKey >> 8) & 255, b: bestKey & 255 };
+}
+
+/**
+ * Separable Box Dilation — O(N) performanslı morfolojik genişletme.
+ * Yakın motif parçalarını birleştirmek için kullanılır.
+ */
+function rsDilateMask(mask, w, h, radius) {
+  const temp = new Uint8Array(w * h);
+  const out  = new Uint8Array(w * h);
+
+  // Yatay geçiş
+  for (let y = 0; y < h; y++) {
+    let sum = 0;
+    const row = y * w;
+    for (let k = 0; k <= radius && k < w; k++) sum += mask[row + k];
+    for (let x = 0; x < w; x++) {
+      if (sum > 0) temp[row + x] = 1;
+      const addX = x + radius + 1;
+      const remX = x - radius;
+      if (addX < w) sum += mask[row + addX];
+      if (remX >= 0) sum -= mask[row + remX];
+    }
+  }
+
+  // Dikey geçiş
+  for (let x = 0; x < w; x++) {
+    let sum = 0;
+    for (let k = 0; k <= radius && k < h; k++) sum += temp[k * w + x];
+    for (let y = 0; y < h; y++) {
+      if (sum > 0) out[y * w + x] = 1;
+      const addY = y + radius + 1;
+      const remY = y - radius;
+      if (addY < h) sum += temp[addY * w + x];
+      if (remY >= 0) sum -= temp[remY * w + x];
+    }
+  }
+  return out;
+}
+
+/**
+ * Bağlantılı Bileşen Analizi (Connected Component Analysis)
+ * BFS tabanlı flood-fill ile her motif grubuna benzersiz etiket verir.
+ */
+function rsCCA(mask, w, h) {
+  const labels = new Int32Array(w * h);
+  let count = 0;
+
+  for (let y = 0; y < h; y++) {
+    for (let x = 0; x < w; x++) {
+      const idx = y * w + x;
+      if (mask[idx] === 0 || labels[idx] !== 0) continue;
+      count++;
+      const queue = [idx];
+      labels[idx] = count;
+      let qi = 0;
+      while (qi < queue.length) {
+        const cur = queue[qi++];
+        const cx = cur % w;
+        const cy = (cur - cx) / w;
+        if (cx > 0     && mask[cur-1] === 1 && labels[cur-1] === 0) { labels[cur-1] = count; queue.push(cur-1); }
+        if (cx < w-1   && mask[cur+1] === 1 && labels[cur+1] === 0) { labels[cur+1] = count; queue.push(cur+1); }
+        if (cy > 0     && mask[cur-w] === 1 && labels[cur-w] === 0) { labels[cur-w] = count; queue.push(cur-w); }
+        if (cy < h-1   && mask[cur+w] === 1 && labels[cur+w] === 0) { labels[cur+w] = count; queue.push(cur+w); }
+      }
+    }
+  }
+  return { labels, count };
+}
+
+/**
+ * Akıllı Dizgi — Content-Aware Retargeting
+ *
+ * İçerik-duyarlı yeniden boyutlandırma:
+ *   1) Zemin rengi tespiti
+ *   2) Motif maskesi → sütun/satır yoğunlukları
+ *   3) Kümülatif zemin kütle haritası:
+ *        Her sütunun "zemin payı" = (1 - yoğunluk)^power
+ *      - Yoğun sütun (motif): katkı ≈ 0 → genişlemez
+ *      - Boş sütun  (zemin):  katkı ≈ 1 → tüm genişleme buraya
+ *   4) Forward map: target = source + delta * cumBg / totalBg
+ *   5) Binary search ile inverse map
+ *
+ * Sonuç: Motifli bölgeler neredeyse HİÇ genişlemez.
+ *        Ekstra alan sadece boş zemine dağılır.
+ *        Sert kesim çizgisi YOK, content-aware yumuşak dağıtım.
+ */
+function rsSmartLayoutResize(srcImageData, tW, tH) {
+  const sW = srcImageData.width;
+  const sH = srcImageData.height;
+  const sData = srcImageData.data;
+
+  // ── 1. Zemin tespiti ───────────────────────
+  const bg = rsDetectBackground(sData, sW, sH);
+
+  // ── 2. Motif maskesi + yoğunluk ───────────
+  const mask = new Uint8Array(sW * sH);
+  const thresh = 25;
+  for (let i = 0; i < sW * sH; i++) {
+    const si = i * 4;
+    const dr = sData[si] - bg.r;
+    const dg = sData[si+1] - bg.g;
+    const db = sData[si+2] - bg.b;
+    if (dr*dr + dg*dg + db*db > thresh * thresh) mask[i] = 1;
+  }
+
+  // Sütun/satır yoğunlukları (0–1)
+  const colD = new Float64Array(sW);
+  const rowD = new Float64Array(sH);
+  for (let y = 0; y < sH; y++)
+    for (let x = 0; x < sW; x++)
+      if (mask[y * sW + x]) { colD[x]++; rowD[y]++; }
+  for (let x = 0; x < sW; x++) colD[x] /= sH;
+  for (let y = 0; y < sH; y++) rowD[y] /= sW;
+
+  const deltaX = tW - sW;
+  const deltaY = tH - sH;
+
+  // ── 3. Kümülatif zemin kütle haritası ─────
+  //  power=3: motifli sütunlar neredeyse sıfır katkı verir
+  //  Böylece genişleme %99 boş sütunlara gider
+  const power = 3;
+
+  // X ekseni
+  const cumBgX = new Float64Array(sW + 1);
+  cumBgX[0] = 0;
+  for (let x = 0; x < sW; x++) {
+    cumBgX[x + 1] = cumBgX[x] + Math.pow(Math.max(0, 1 - colD[x]), power);
+  }
+  const totalBgX = cumBgX[sW] || 1;
+
+  // Y ekseni
+  const cumBgY = new Float64Array(sH + 1);
+  cumBgY[0] = 0;
+  for (let y = 0; y < sH; y++) {
+    cumBgY[y + 1] = cumBgY[y] + Math.pow(Math.max(0, 1 - rowD[y]), power);
+  }
+  const totalBgY = cumBgY[sH] || 1;
+
+  // ── 4. Forward map: kaynak → hedef ────────
+  //  fwd[s] = s + delta * cumBg[s] / totalBg
+  //  cumBg[0] = 0 → fwd[0] = 0 (ilk piksel yerinde)
+  //  cumBg[sW] = totalBg → fwd[sW-1] ≈ tW-1
+
+  const fwdX = new Float64Array(sW);
+  for (let sx = 0; sx < sW; sx++) {
+    fwdX[sx] = sx + deltaX * cumBgX[sx] / totalBgX;
+  }
+  fwdX[sW - 1] = tW - 1; // son piksel → son piksel garanti
+
+  const fwdY = new Float64Array(sH);
+  for (let sy = 0; sy < sH; sy++) {
+    fwdY[sy] = sy + deltaY * cumBgY[sy] / totalBgY;
+  }
+  fwdY[sH - 1] = tH - 1;
+
+  // Monotonluk garantisi
+  for (let i = 1; i < sW; i++) {
+    if (fwdX[i] <= fwdX[i-1]) fwdX[i] = fwdX[i-1] + 0.001;
+  }
+  for (let i = 1; i < sH; i++) {
+    if (fwdY[i] <= fwdY[i-1]) fwdY[i] = fwdY[i-1] + 0.001;
+  }
+
+  console.log('[Akıllı Dizgi / Content-Aware] Kaynak:', sW, '×', sH,
+    '→ Hedef:', tW, '×', tH,
+    '| deltaX:', deltaX, 'deltaY:', deltaY,
+    '| totalBgX:', totalBgX.toFixed(1), 'totalBgY:', totalBgY.toFixed(1));
+
+  // ── 5. Inverse map: hedef → kaynak ────────
+  function buildInverseMap(fwd, srcLen, tgtLen) {
+    const inv = new Int32Array(tgtLen);
+    for (let t = 0; t < tgtLen; t++) {
+      let lo = 0, hi = srcLen - 1;
+      while (lo < hi) {
+        const mid = (lo + hi) >> 1;
+        if (fwd[mid] < t) lo = mid + 1;
+        else hi = mid;
+      }
+      inv[t] = Math.max(0, Math.min(srcLen - 1, lo));
+    }
+    return inv;
+  }
+
+  const invX = buildInverseMap(fwdX, sW, tW);
+  const invY = buildInverseMap(fwdY, sH, tH);
+
+  // ── 6. Render ─────────────────────────────
+  const out = new Uint8ClampedArray(tW * tH * 4);
+
+  for (let ty = 0; ty < tH; ty++) {
+    const sy = invY[ty];
+    for (let tx = 0; tx < tW; tx++) {
+      const sx = invX[tx];
+      const si = (sy * sW + sx) * 4;
+      const di = (ty * tW + tx) * 4;
+      out[di]   = sData[si];
+      out[di+1] = sData[si+1];
+      out[di+2] = sData[si+2];
+      out[di+3] = 255;
+    }
+  }
+
+  return out;
+}
+
+/**
+ * Pattern-Preserving Resize — Desen-Koruyucu Ölçekleme
+ *
+ * Problem: Mode-filter kaynaktaki ince çizgileri (1-piksel dikey/yatay)
+ *   non-integer ölçeklemede "birleştirir" veya "atlar". Kaynak çizgi
+ *   periyodu (örn. 1+1+1+1 piksel) hedefte korunamaz.
+ *
+ * Strateji: 2 geçişli ölçekleme.
+ *   1) KAYNAK ANALİZ: Her piksele bir TİP ata:
+ *      - VLINE: 1-piksel dikey çizgi (üst+alt aynı renk, sol+sağ farklı)
+ *      - HLINE: 1-piksel yatay çizgi (sol+sağ aynı, üst+alt farklı)
+ *      - BULK:  Büyük renk alanının içi (komşuların çoğu aynı)
+ *      - EDGE:  Bölge kenarı (diğer durumlar)
+ *
+ *   2) HEDEF ÜRETİM: Her hedef piksel için kaynak dikdörtgeninden
+ *      renk seç. Ama öncelik sırası var:
+ *        a) Alanda VLINE var mı? Var ise → hedef pikselin ortasının
+ *           kaynakta denk geldiği x, bir VLINE noktası mı?
+ *           Evet → çizgi rengi
+ *           Hayır → arka plan rengi (mode filter ile BULK renk)
+ *        b) HLINE için aynı mantık (y ekseninde)
+ *        c) Sadece BULK/EDGE → klasik mode-filter
+ *
+ *   3) Kaynaktaki çizgi periyodu otomatik korunur, çünkü her hedef
+ *      pikseli kaynaktaki TAM o noktaya bakıyor, alan ortalaması almıyor.
+ *
+ * Garantiler:
+ *   - Palet %100 korunur (yeni renk üretilmez)
+ *   - 1-piksel dikey damar çizgileri tam korunur (birleşmez)
+ *   - Büyük alanlar mode-filter ile stabil
+ *
+ * Karmaşıklık: O(sW*sH + tW*tH). Ek bellek: sW*sH bayt (tip haritası).
+ */
+function rsPatternPreservingResize(srcImageData, tW, tH) {
+  const sW = srcImageData.width;
+  const sH = srcImageData.height;
+  const sData = srcImageData.data;
+  const out = new Uint8ClampedArray(tW * tH * 4);
+
+  const fitMode = document.getElementById('rs-fitMode')?.value || 'stretch';
+  let scaleX = tW / sW;
+  let scaleY = tH / sH;
+  let scale = 1;
+  let offsetX = 0;
+  let offsetY = 0;
+
+  if (fitMode === 'cover') {
+    scale = Math.max(scaleX, scaleY);
+    offsetX = (sW * scale - tW) / 2;
+    offsetY = (sH * scale - tH) / 2;
+  } else if (fitMode === 'contain') {
+    scale = Math.min(scaleX, scaleY);
+    offsetX = (sW * scale - tW) / 2;
+    offsetY = (sH * scale - tH) / 2;
+  } else if (fitMode === 'integer') {
+    let minScale = Math.min(scaleX, scaleY);
+    if (minScale >= 1) scale = Math.floor(minScale);
+    else scale = 1 / Math.ceil(1 / minScale);
+    offsetX = (sW * scale - tW) / 2;
+    offsetY = (sH * scale - tH) / 2;
+  }
+
+  const getKey = (x, y) => {
+    if(x < 0 || x >= sW || y < 0 || y >= sH) return -1;
+    const i = (y * sW + x) * 4;
+    return (sData[i] << 16) | (sData[i+1] << 8) | sData[i+2];
+  };
+
+  // ── AŞAMA 1: Kaynak piksel tipi haritası ─────────────────────
+  // 0=BULK, 1=VLINE, 2=HLINE, 3=EDGE
+  const typeMap = new Uint8Array(sW * sH);
+  for(let y = 0; y < sH; y++) {
+    for(let x = 0; x < sW; x++) {
+      const c = getKey(x, y);
+      const up    = getKey(x, y - 1);
+      const down  = getKey(x, y + 1);
+      const left  = getKey(x - 1, y);
+      const right = getKey(x + 1, y);
+
+      const vertLine = (up === down) && (up !== -1) && (up !== c);
+      const horzLine = (left === right) && (left !== -1) && (left !== c);
+
+      let sameCount = 0;
+      if(up === c) sameCount++;
+      if(down === c) sameCount++;
+      if(left === c) sameCount++;
+      if(right === c) sameCount++;
+
+      let t = 3; 
+      if(vertLine) t = 1;
+      else if(horzLine) t = 2;
+      else if(sameCount >= 3) t = 0; 
+      typeMap[y * sW + x] = t;
+    }
+  }
+
+  // ── AŞAMA 2: Hedef piksel üretimi (Center-Locked Exact Sampling) ──
+  for(let ty = 0; ty < tH; ty++) {
+    for(let tx = 0; tx < tW; tx++) {
+      let sx_center, sy_center;
+      if (fitMode === 'stretch') {
+        sx_center = (tx + 0.5) * sW / tW;
+        sy_center = (ty + 0.5) * sH / tH;
+      } else {
+        sx_center = (tx + 0.5 + offsetX) / scale;
+        sy_center = (ty + 0.5 + offsetY) / scale;
+      }
+      
+      const di = (ty * tW + tx) * 4;
+
+      if (sx_center < 0 || sx_center >= sW || sy_center < 0 || sy_center >= sH) {
+        out[di]=255; out[di+1]=255; out[di+2]=255; out[di+3]=255;
+        continue;
+      }
+
+      const sx = Math.floor(sx_center);
+      const sy = Math.floor(sy_center);
+      const type = typeMap[sy * sW + sx];
+      const key = getKey(sx, sy);
+
+      // Eğer merkez piksel bir çizgi (VLINE/HLINE) ise direkt onu kullan (exact match)
+      if (type === 1 || type === 2) {
+        out[di]   = (key >> 16) & 255;
+        out[di+1] = (key >> 8) & 255;
+        out[di+2] = key & 255;
+        out[di+3] = 255;
+      } else {
+        // Değilse, çok küçük bir komşuluğa bak (sampling kararsızlığını önlemek için)
+        // Ancak area voting yapmadan, en yakın tipi korumaya çalış
+        const si = (sy * sW + sx) * 4;
+        out[di]   = sData[si];
+        out[di+1] = sData[si+1];
+        out[di+2] = sData[si+2];
+        out[di+3] = 255;
+      }
+    }
+  }
+
+  return out;
+}
+
+/**
+ * Mode-Filter (Majority Vote) Resizing
+ * Her çıktı pikseli için, kaynaktaki karşılık gelen dikdörtgen alanı tarar,
+ * o alandaki en sık görünen rengi (mode) seçer. Böylece:
+ *   - Yeni renk üretilmez (palet korunur)
+ *   - İnce çizgiler "atlanmaz", hangisi dominantsa o kalır
+ *   - Anti-aliasing benzeri renk karışımı oluşmaz
+ *
+ * Kaynak alan hesabı: srcAreaX = [x * sW/tW, (x+1) * sW/tW),
+ *                    srcAreaY = [y * sH/tH, (y+1) * sH/tH).
+ * Boş alan olmasın diye minimum 1 piksel garanti edilir.
+ */
+function rsModeFilterResize(srcImageData, tW, tH) {
+  const sW = srcImageData.width;
+  const sH = srcImageData.height;
+  const sData = srcImageData.data;
+  const out = new Uint8ClampedArray(tW * tH * 4);
+
+  const fitMode = document.getElementById('rs-fitMode')?.value || 'stretch';
+  let scaleX = tW / sW;
+  let scaleY = tH / sH;
+  let scale = 1;
+  let offsetX = 0;
+  let offsetY = 0;
+
+  if (fitMode === 'cover') {
+    scale = Math.max(scaleX, scaleY);
+    offsetX = (sW * scale - tW) / 2;
+    offsetY = (sH * scale - tH) / 2;
+  } else if (fitMode === 'contain') {
+    scale = Math.min(scaleX, scaleY);
+    offsetX = (sW * scale - tW) / 2;
+    offsetY = (sH * scale - tH) / 2;
+  } else if (fitMode === 'integer') {
+    let minScale = Math.min(scaleX, scaleY);
+    if (minScale >= 1) scale = Math.floor(minScale);
+    else scale = 1 / Math.ceil(1 / minScale);
+    offsetX = (sW * scale - tW) / 2;
+    offsetY = (sH * scale - tH) / 2;
+  }
+
+  for(let y = 0; y < tH; y++) {
+    for(let x = 0; x < tW; x++) {
+      let s_left, s_right, s_top, s_bottom;
+      if (fitMode === 'stretch') {
+        s_left = x * sW / tW;
+        s_right = (x + 1) * sW / tW;
+        s_top = y * sH / tH;
+        s_bottom = (y + 1) * sH / tH;
+      } else {
+        s_left = (x + offsetX) / scale;
+        s_right = (x + 1 + offsetX) / scale;
+        s_top = (y + offsetY) / scale;
+        s_bottom = (y + 1 + offsetY) / scale;
+      }
+      
+      const di = (y * tW + x) * 4;
+
+      if (s_right <= 0 || s_left >= sW || s_bottom <= 0 || s_top >= sH) {
+        out[di]=255; out[di+1]=255; out[di+2]=255; out[di+3]=255;
+        continue;
+      }
+
+      const startX = Math.max(0, Math.floor(s_left));
+      const endX = Math.min(sW - 1, Math.floor(s_right));
+      const startY = Math.max(0, Math.floor(s_top));
+      const endY = Math.min(sH - 1, Math.floor(s_bottom));
+
+      const scores = new Map();
+      let bestWeight = -1;
+      let bestR = 255, bestG = 255, bestB = 255;
+
+      const cx = Math.floor((s_left + s_right) / 2);
+      const cy = Math.floor((s_top + s_bottom) / 2);
+
+      for (let sy = startY; sy <= endY; sy++) {
+        let overlapY = Math.max(0, Math.min(s_bottom, sy + 1) - Math.max(s_top, sy));
+        if (overlapY <= 0) continue;
+        const rowBase = sy * sW * 4;
+        
+        for (let sx = startX; sx <= endX; sx++) {
+          let overlapX = Math.max(0, Math.min(s_right, sx + 1) - Math.max(s_left, sx));
+          let weight = overlapX * overlapY;
+          if (weight <= 0) continue;
+
+          if (sx === cx && sy === cy) {
+             weight *= 1.5;
+          }
+
+          const si = rowBase + sx * 4;
+          const r = sData[si], g = sData[si+1], b = sData[si+2];
+          const key = (r << 16) | (g << 8) | b;
+          
+          const newWeight = (scores.get(key) || 0) + weight;
+          scores.set(key, newWeight);
+          
+          if (newWeight > bestWeight) {
+             bestWeight = newWeight;
+             bestR = r; bestG = g; bestB = b;
+          }
+        }
+      }
+
+      out[di]=bestR; out[di+1]=bestG; out[di+2]=bestB; out[di+3]=255;
+    }
+  }
+
+  return out;
+}
+
+/**
+ * Akıllı Doku Tamiri (Smart Pattern Repair)
+ * Hedef alanda sündürülmüş 1-piksellik çizgi tarak ve atkıların düzensizliklerini (2-3 piksel kalınlıkları) keşfedip ütüler.
+ */
+function rsSmartPatternRepair(inputData, w, h) {
+  const data = new Uint8ClampedArray(inputData);
+  const out = new Uint8ClampedArray(data);
+
+  const getKey = (src, x, y) => {
+    let idx = (y * w + x) * 4;
+    return (src[idx]<<16) | (src[idx+1]<<8) | src[idx+2];
+  };
+  const setKey = (dst, x, y, key) => {
+    let idx = (y * w + x) * 4;
+    dst[idx]     = (key >> 16) & 255;
+    dst[idx+1]   = (key >> 8) & 255;
+    dst[idx+2]   = key & 255;
+  };
+
+  // 1) YATAY DÜZELTME (Dikey Çizgilerin - Tarak - kalınlıklarını onarır)
+  for (let y = 0; y < h; y++) {
+    let x = 0;
+    while (x < w) {
+      let c1 = getKey(data, x, y);
+      let run1 = 1;
+      while (x + run1 < w && getKey(data, x + run1, y) === c1) run1++;
+      if (run1 > 4 || x + run1 >= w) { x += run1; continue; }
+      
+      let c2 = getKey(data, x + run1, y);
+      if (c1 === c2) { x += run1; continue; }
+      
+      let run2 = 1;
+      while (x + run1 + run2 < w && getKey(data, x + run1 + run2, y) === c2) run2++;
+      if (run2 > 4) { x += run1; continue; }
+
+      let currentX = x + run1 + run2;
+      while (currentX < w) {
+        let curColor = getKey(data, currentX, y);
+        if (curColor !== c1 && curColor !== c2) break;
+        let curRun = 1;
+        while (currentX + curRun < w && getKey(data, currentX + curRun, y) === curColor) curRun++;
+        if (curRun > 4) break; 
+        currentX += curRun;
+      }
+
+      let seqLength = currentX - x;
+      if (seqLength >= 8) { 
+         let c1EvenCount = 0, c1OddCount = 0;
+         for (let px = x; px < currentX; px++) {
+            if (getKey(data, px, y) === c1) {
+               if (px % 2 === 0) c1EvenCount++;
+               else c1OddCount++;
+            }
+         }
+         let c1IsEven = (c1EvenCount >= c1OddCount);
+         for (let px = x; px < currentX; px++) {
+             if (px % 2 === 0) setKey(out, px, y, (c1IsEven ? c1 : c2));
+             else setKey(out, px, y, (c1IsEven ? c2 : c1));
+         }
+      }
+      x = currentX;
+    }
+  }
+
+  // 2) DİKEY DÜZELTME IPTAL EDILDI (Tasarımcıların Tarak efekti daima dikey çubuklar halindedir. 
+  // Dikey ütüleme yapıldığında çubuklar kırılıp santranç noktalarına dönüştüğü için devre dışı bırakıldı.)
+  
+  return out;
+}
+
+/**
+ * 3-2-1 STAİRCASE SMOOTHING — Desen-Koruyucu Sürüm
+ *
+ * Problem: Mode-filter her pikseli bağımsız seçer, komşulara bakmaz.
+ *   Sonuç: Diyagonal hatlarda "tırtıklı merdiven" görünümü.
+ *
+ * ESKİ SÜRÜM TUZAĞI: "İzole piksel = gürültü" varsayımı yanlıştı.
+ *   Yaprak damarı gibi 1-piksellik dikey/yatay çizgiler de etrafında
+ *   farklı renk görür, algoritma onları gürültü sanıp silerdi.
+ *
+ * YENİ KURAL — Süreklilik Muafiyeti:
+ *   Bir pikseli düzeltmeden önce şunu kontrol et:
+ *     Aynı renkten en az BİR komşusu var mı?
+ *       (yatay, dikey VEYA diyagonal 8 yön)
+ *     VARSA → bu bilinçli bir çizginin parçası, DOKUNMA
+ *     YOKSA → gerçek izole gürültü, düzelt
+ *
+ *   Bu sayede:
+ *     - Tek piksellik dikey damar çizgisi: üstünde/altında aynı renk → korunur ✓
+ *     - Tek piksellik yatay ayrıntı: solunda/sağında aynı renk → korunur ✓
+ *     - Diyagonal ince hat: köşede aynı renk → korunur ✓
+ *     - Tamamen yalnız mode-filter artefaktı: hiçbir komşuda yok → silinir ✓
+ *
+ * Aşamalar:
+ *   HAFİF (soft): Yalnız + baskın komşu ≥6/8 ise düzelt. Çok muhafazakâr.
+ *   GÜÇLÜ (strong): HAFİF + haç komşuluğu kontrolü (baskın ≥3/4) — yine
+ *     süreklilik muafiyeti uygulanır, sadece izolasyon kriteri sıkılır.
+ */
+function rsStaircaseSmooth(data, w, h, strength) {
+  const out = new Uint8ClampedArray(data);
+  let fixed = 0;
+
+  const keyAt = (src, x, y) => {
+    const i = (y * w + x) * 4;
+    return (src[i] << 16) | (src[i+1] << 8) | src[i+2];
+  };
+  const colorFromKey = (k) => [(k >> 16) & 0xff, (k >> 8) & 0xff, k & 0xff];
+
+  // Bir pikselin aynı renkten 8-yön komşusu var mı?
+  // (x,y)'yi hariç tutarak komşuları tara; herhangi biri aynı renk ise true.
+  const hasSameColorNeighbor = (src, x, y, centerKey) => {
+    for(let dy = -1; dy <= 1; dy++) {
+      for(let dx = -1; dx <= 1; dx++) {
+        if(dx === 0 && dy === 0) continue;
+        const nx = x + dx, ny = y + dy;
+        if(nx < 0 || nx >= w || ny < 0 || ny >= h) continue;
+        if(keyAt(src, nx, ny) === centerKey) return true;
+      }
+    }
+    return false;
+  };
+
+  // ── AŞAMA 1: Tamamen İzole Piksel Temizliği ─────────────────
+  // Sadece "hiçbir komşusu aynı renk olmayan" pikseller düzeltilir.
+  // Böylece dikey damar, yatay çizgi, diyagonal hat gibi bilinçli
+  // tek-piksellik yapılar KORUNUR.
+  for(let y = 1; y < h - 1; y++) {
+    for(let x = 1; x < w - 1; x++) {
+      const centerKey = keyAt(data, x, y);
+
+      // Süreklilik muafiyeti — aynı renkten komşu varsa atla
+      if(hasSameColorNeighbor(data, x, y, centerKey)) continue;
+
+      // 8 komşuda baskın rengi bul
+      const freq = new Map();
+      let domKey = centerKey, domCount = 0;
+      for(let dy = -1; dy <= 1; dy++) {
+        for(let dx = -1; dx <= 1; dx++) {
+          if(dx === 0 && dy === 0) continue;
+          const k = keyAt(data, x + dx, y + dy);
+          const c = (freq.get(k) || 0) + 1;
+          freq.set(k, c);
+          if(c > domCount) { domCount = c; domKey = k; }
+        }
+      }
+
+      // Baskın komşu ≥6/8 ise (çok güçlü çoğunluk) düzelt
+      if(domKey !== centerKey && domCount >= 6) {
+        const [r, g, b] = colorFromKey(domKey);
+        const i = (y * w + x) * 4;
+        out[i] = r; out[i+1] = g; out[i+2] = b;
+        fixed++;
+      }
+    }
+  }
+
+  if(strength === 'soft') return { data: out, fixed };
+
+  // ── AŞAMA 2: İzole + Dar Çıkıntı Temizliği (haç komşuluğu) ──
+  // Aşama 1 çıktısı üzerinde tekrar tara. Süreklilik muafiyeti
+  // yine uygulanır — ama bu sefer merkez haç komşusundaki ≥3
+  // baskın rengi "izole" kabul eder.
+  const out2 = new Uint8ClampedArray(out);
+  for(let y = 1; y < h - 1; y++) {
+    for(let x = 1; x < w - 1; x++) {
+      const centerKey = keyAt(out, x, y);
+
+      // Süreklilik muafiyeti — aynı renkten komşu varsa atla
+      if(hasSameColorNeighbor(out, x, y, centerKey)) continue;
+
+      const leftKey   = keyAt(out, x - 1, y);
+      const rightKey  = keyAt(out, x + 1, y);
+      const upKey     = keyAt(out, x, y - 1);
+      const downKey   = keyAt(out, x, y + 1);
+
+      const freq = new Map();
+      [leftKey, rightKey, upKey, downKey].forEach(k => {
+        freq.set(k, (freq.get(k) || 0) + 1);
+      });
+
+      let domKey = centerKey, domCount = 0;
+      freq.forEach((c, k) => { if(c > domCount) { domCount = c; domKey = k; } });
+
+      if(domKey !== centerKey && domCount >= 3) {
+        const [r, g, b] = colorFromKey(domKey);
+        const i = (y * w + x) * 4;
+        out2[i] = r; out2[i+1] = g; out2[i+2] = b;
+        fixed++;
+      }
+    }
+  }
+
+  return { data: out2, fixed };
+}
+
+// Checkbox toggle: alt-seçenekleri disable et/aç
+(function() {
+  const cb = document.getElementById('rs-smooth');
+  const sub = document.getElementById('rs-smooth-sub');
+  if(cb && sub) {
+    cb.addEventListener('change', () => {
+      sub.classList.toggle('disabled', !cb.checked);
+    });
+  }
+})();
+
+function rsDownload(fmt) {
+  if(!rsState.outCanvas) { showToast('Önce ölçekleme yapın'); return; }
+  const a = document.createElement('a');
+  const name = 'karton-olceklenmis.' + fmt;
+  a.download = name;
+  if(fmt === 'bmp') {
+    // Mevcut canvasToBMP fonksiyonunu yeniden kullan
+    const blob = canvasToBMP(rsState.outCanvas);
+    const url = URL.createObjectURL(blob);
+    a.href = url;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  } else {
+    a.href = rsState.outCanvas.toDataURL('image/png');
+    a.click();
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   ▼▼▼  PİKSEL DEDEKTİFİ (Post-Processing Kalite Kontrolü)  ▼▼▼
+   Ölçekleme sonrası görselde gerçek gürültü piksellerini bulur.
+   Dokuma tekstürünü (pinhole'lar) korur, sadece izole noktaları hedefler.
+   İki mod: "Hepsini Otomatik Düzelt" ve "Bir Bir İncele".
+   ═══════════════════════════════════════════════════════════════ */
+
+const dtState = {
+  issues: [],         // Tespit edilen sorunlu piksel listesi: {x, y, currentKey, suggestedKey}
+  originalData: null, // Ölçekleme sonrası orijinal veri (geri almak için)
+  currentData: null,  // Şu anki düzeltmeler uygulanmış veri
+  currentIndex: 0,    // Review modunda hangi sorundayız
+  reviewMode: false,
+  canvas: null,       // Dedektif canvas
+  ctx: null,
+  tW: 0, tH: 0
+};
+
+function rsDetectiveOpen() {
+  if(!rsState.outCanvas) { showToast('Önce ölçekleme yapın'); return; }
+
+  const panel = document.getElementById('rs-detective');
+  panel.style.display = 'block';
+  panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+  // Mevcut canvas verisini al
+  const srcCtx = rsState.outCanvas.getContext('2d');
+  const imgData = srcCtx.getImageData(0, 0, rsState.outCanvas.width, rsState.outCanvas.height);
+  dtState.tW = rsState.outCanvas.width;
+  dtState.tH = rsState.outCanvas.height;
+  dtState.originalData = new Uint8ClampedArray(imgData.data);
+  dtState.currentData = new Uint8ClampedArray(imgData.data);
+
+  // Dedektif canvas'ına çiz
+  const canvas = document.getElementById('rs-det-canvas');
+  canvas.width = dtState.tW;
+  canvas.height = dtState.tH;
+  dtState.canvas = canvas;
+  dtState.ctx = canvas.getContext('2d');
+  const newId = dtState.ctx.createImageData(dtState.tW, dtState.tH);
+  newId.data.set(dtState.currentData);
+  dtState.ctx.putImageData(newId, 0, 0);
+
+  // Analiz yap — baz tasarım verisini de ilet (varsa)
+  document.getElementById('rs-det-stats').textContent = 'Sorunlu pikseller aranıyor…';
+  requestAnimationFrame(() => setTimeout(() => {
+    const sId = rsState.srcImageData;
+    dtState.issues = rsDetectiveFindIssues(
+      dtState.currentData, dtState.tW, dtState.tH,
+      sId ? sId.data : null,
+      sId ? sId.width : 0,
+      sId ? sId.height : 0
+    );
+    rsDetectiveShowIssues();
+    rsDetectiveUpdateStats();
+
+    // Review modu durumu
+    dtState.reviewMode = false;
+    dtState.currentIndex = 0;
+    document.getElementById('rs-det-review-panel').style.display = 'none';
+  }, 20));
+}
+
+function rsDetectiveClose() {
+  document.getElementById('rs-detective').style.display = 'none';
+}
+
+/**
+ * Sorunlu piksel tespiti — v2.0 (baz tasarım referanslı).
+ *
+ * ADIM 1 — Yerel (hedef görseldeki 3×3 komşuluk):
+ *   ORPHAN: 8 komşunun hiçbiri aynı renk değil
+ *           VE baskın komşu rengi ≥6/8 oranında
+ *
+ * ADIM 2 — BAZ TASARIM ÇAPRAZ KONTROLÜ (kritik fark):
+ *   Aday pikselin hedef konumu (x,y) kaynak tasarımda
+ *   hangi bölgeye denk geliyor? O bölgede (+/-1 hedef piksel pencere)
+ *   aday pikselin RENGİ gerçekten var mı?
+ *     - VAR ise → bu meşru bir detay (ince damar, tasarım çizgisi,
+ *       1-piksel aksan). Dokunma, flag'leme.
+ *     - YOKSA → gerçek gürültü / scaler artifact. Listeye ekle.
+ *
+ * ÖNEMLİ: Pinhole'lar (4-komşu delikler) dokuma tekstürü olabilir,
+ *   onlara dokunmuyoruz. A-B-A patternleri tasarım çizgileri olabilir,
+ *   onlara da dokunmuyoruz.
+ */
+function rsDetectiveFindIssues(data, w, h, srcData, srcW, srcH) {
+  const issues = [];
+  const keyAt = (x, y) => {
+    const i = (y * w + x) * 4;
+    return (data[i] << 16) | (data[i+1] << 8) | data[i+2];
+  };
+
+  const hasSource = !!(srcData && srcW > 0 && srcH > 0);
+  const scaleX = hasSource ? srcW / w : 1;
+  const scaleY = hasSource ? srcH / h : 1;
+  const srcKeyAt = (x, y) => {
+    const xi = x < 0 ? 0 : (x >= srcW ? srcW - 1 : x);
+    const yi = y < 0 ? 0 : (y >= srcH ? srcH - 1 : y);
+    const i = (yi * srcW + xi) * 4;
+    return (srcData[i] << 16) | (srcData[i+1] << 8) | srcData[i+2];
+  };
+
+  let preservedByBase = 0;
+
+  for(let y = 1; y < h - 1; y++) {
+    for(let x = 1; x < w - 1; x++) {
+      const c = keyAt(x, y);
+      const freq = new Map();
+      let hasSame = false;
+
+      for(let dy = -1; dy <= 1; dy++) {
+        for(let dx = -1; dx <= 1; dx++) {
+          if(dx === 0 && dy === 0) continue;
+          const k = keyAt(x + dx, y + dy);
+          if(k === c) { hasSame = true; }
+          freq.set(k, (freq.get(k) || 0) + 1);
+        }
+      }
+
+      // Aynı renkten bir komşu varsa, bu izole değil - atla
+      if(hasSame) continue;
+
+      // Baskın komşu ≥6/8 mi?
+      let bestKey = 0, bestCount = 0;
+      freq.forEach((count, k) => {
+        if(count > bestCount) { bestCount = count; bestKey = k; }
+      });
+
+      if(bestCount < 6) continue;
+
+      // Baz tasarım çapraz kontrolü — sadece kaynak elimizdeyse
+      if(hasSource) {
+        // Hedef pikselin komşuluğuna karşılık gelen kaynak dikdörtgen
+        const sxLo = Math.max(0, Math.floor((x - 1) * scaleX));
+        const sxHi = Math.min(srcW - 1, Math.ceil((x + 2) * scaleX) - 1);
+        const syLo = Math.max(0, Math.floor((y - 1) * scaleY));
+        const syHi = Math.min(srcH - 1, Math.ceil((y + 2) * scaleY) - 1);
+
+        // Aday rengin RGB bileşenleri
+        const cR = (c >> 16) & 0xff, cG = (c >> 8) & 0xff, cB = c & 0xff;
+        // Tam eşleşme ya da yakın-renk eşleşmesi (küçük palet kayması toleransı)
+        // RGB Öklid mesafe karesi eşiği (~12'lik delta ≈ 12^2 * 3 ≈ 432)
+        const tolSq = 450;
+
+        let foundInSource = false;
+        for(let yy = syLo; yy <= syHi && !foundInSource; yy++) {
+          for(let xx = sxLo; xx <= sxHi; xx++) {
+            const sk = srcKeyAt(xx, yy);
+            if(sk === c) { foundInSource = true; break; }
+            // Yakın-renk kontrolü
+            const sR = (sk >> 16) & 0xff, sG = (sk >> 8) & 0xff, sB = sk & 0xff;
+            const dR = sR - cR, dG = sG - cG, dB = sB - cB;
+            if(dR*dR + dG*dG + dB*dB < tolSq) { foundInSource = true; break; }
+          }
+        }
+
+        if(foundInSource) {
+          // Meşru detay (ya da palete yakın küçük kayma) → dokunma
+          preservedByBase++;
+          continue;
+        }
+      }
+
+      issues.push({
+        x: x, y: y,
+        currentKey: c,
+        suggestedKey: bestKey
+      });
+    }
+  }
+
+  if(hasSource) {
+    console.log('[PixelDetective v2.0] Baz tasarım çapraz-kontrolüyle ' +
+                preservedByBase + ' piksel "meşru detay" olarak korundu · ' +
+                issues.length + ' piksel gerçek gürültü olarak işaretlendi');
+  }
+
+  return issues;
+}
+
+function rsDetectiveShowIssues() {
+  // Tüm sorunlu pikselleri görselde sarı halka ile işaretle (overlay)
+  const tempCanvas = document.createElement('canvas');
+  tempCanvas.width = dtState.tW;
+  tempCanvas.height = dtState.tH;
+  const tctx = tempCanvas.getContext('2d');
+  const imgData = tctx.createImageData(dtState.tW, dtState.tH);
+  imgData.data.set(dtState.currentData);
+  tctx.putImageData(imgData, 0, 0);
+
+  // Sarı halka çiz (her sorunlu piksel etrafında)
+  tctx.strokeStyle = 'rgba(255, 220, 0, 0.95)';
+  tctx.lineWidth = 1;
+  for(const issue of dtState.issues) {
+    tctx.strokeRect(issue.x - 1.5, issue.y - 1.5, 4, 4);
+  }
+
+  dtState.ctx.drawImage(tempCanvas, 0, 0);
+}
+
+function rsDetectiveUpdateStats() {
+  const n = dtState.issues.length;
+  const total = dtState.tW * dtState.tH;
+  const pct = (n / total * 100).toFixed(3);
+  const hasSrc = !!rsState.srcImageData;
+  const baseNote = hasSrc
+    ? `<strong>Baz tasarım çapraz-kontrolü aktif:</strong> aday pikselin konumu kaynakta aynı renge denk geliyorsa (ince damar / kontur / aksan) flag'lenmez, yalnızca kaynakta da bulunmayan gerçek scaler artifact'leri işaretlenir. `
+    : `Dokuma tekstürü ve tasarım çizgileri korunmuştur. `;
+  document.getElementById('rs-det-stats').innerHTML =
+    `<strong>${n.toLocaleString('tr-TR')}</strong> sorunlu piksel tespit edildi ` +
+    `(toplam ${total.toLocaleString('tr-TR')} pikselin %${pct}'ü). ` +
+    baseNote +
+    `(Sarı halkalı pikseller düzeltme adayıdır.)`;
+}
+
+function rsDetectiveAutoFix() {
+  if(dtState.issues.length === 0) { showToast('Düzeltilecek piksel yok'); return; }
+
+  // Tüm issue'ları uygula
+  for(const issue of dtState.issues) {
+    const i = (issue.y * dtState.tW + issue.x) * 4;
+    dtState.currentData[i]     = (issue.suggestedKey >> 16) & 0xff;
+    dtState.currentData[i + 1] = (issue.suggestedKey >> 8) & 0xff;
+    dtState.currentData[i + 2] = issue.suggestedKey & 0xff;
+    issue.fixed = true;
+  }
+
+  // Canvas'ı yenile (overlay olmadan, düzeltilmiş haliyle)
+  const id = dtState.ctx.createImageData(dtState.tW, dtState.tH);
+  id.data.set(dtState.currentData);
+  dtState.ctx.putImageData(id, 0, 0);
+
+  // Ölçeklendirici çıktısını da güncelle (indirilenler de fixlı olsun)
+  const outCtx = rsState.outCanvas.getContext('2d');
+  const outId = outCtx.createImageData(dtState.tW, dtState.tH);
+  outId.data.set(dtState.currentData);
+  outCtx.putImageData(outId, 0, 0);
+
+  document.getElementById('rs-det-revert').style.display = 'inline-flex';
+  showToast(dtState.issues.length + ' piksel düzeltildi, çıktı güncellendi');
+
+  document.getElementById('rs-det-stats').innerHTML =
+    `✓ <strong>${dtState.issues.length.toLocaleString('tr-TR')}</strong> piksel otomatik düzeltildi. ` +
+    `BMP/PNG indir butonları artık düzeltilmiş halini verir. ` +
+    `"Geri Al" ile orijinale dönebilirsiniz.`;
+}
+
+function rsDetectiveRevert() {
+  if(!dtState.originalData) return;
+  dtState.currentData = new Uint8ClampedArray(dtState.originalData);
+
+  // Issue'ları tekrar bul (geri alındıktan sonra) — baz tasarım ile
+  const sId = rsState.srcImageData;
+  dtState.issues = rsDetectiveFindIssues(
+    dtState.currentData, dtState.tW, dtState.tH,
+    sId ? sId.data : null,
+    sId ? sId.width : 0,
+    sId ? sId.height : 0
+  );
+  rsDetectiveShowIssues();
+  rsDetectiveUpdateStats();
+
+  // Ölçeklendirici çıktısını da geri al
+  const outCtx = rsState.outCanvas.getContext('2d');
+  const outId = outCtx.createImageData(dtState.tW, dtState.tH);
+  outId.data.set(dtState.currentData);
+  outCtx.putImageData(outId, 0, 0);
+
+  document.getElementById('rs-det-revert').style.display = 'none';
+  showToast('Düzeltmeler geri alındı');
+}
+
+function rsDetectiveReviewMode() {
+  if(dtState.issues.length === 0) { showToast('İncelenecek sorun yok'); return; }
+  dtState.reviewMode = true;
+  dtState.currentIndex = 0;
+  document.getElementById('rs-det-review-panel').style.display = 'block';
+  rsDetectiveShowCurrent();
+}
+
+function rsDetectiveShowCurrent() {
+  const issue = dtState.issues[dtState.currentIndex];
+  if(!issue) return;
+
+  document.getElementById('rs-det-current').textContent =
+    `Sorun #${dtState.currentIndex + 1} / ${dtState.issues.length}  ·  konum (${issue.x}, ${issue.y})`;
+
+  const toHex = k => '#' + [
+    ((k >> 16) & 0xff).toString(16).padStart(2, '0'),
+    ((k >> 8) & 0xff).toString(16).padStart(2, '0'),
+    (k & 0xff).toString(16).padStart(2, '0')
+  ].join('');
+
+  document.getElementById('rs-det-curr-hex').textContent = toHex(issue.currentKey);
+  document.getElementById('rs-det-curr-swatch').style.background = toHex(issue.currentKey);
+  document.getElementById('rs-det-sug-hex').textContent = toHex(issue.suggestedKey);
+  document.getElementById('rs-det-sug-swatch').style.background = toHex(issue.suggestedKey);
+
+  // Zoom canvas'a 11x11 alan çiz (merkezi sorunlu piksel)
+  const zoom = document.getElementById('rs-det-zoom');
+  const zctx = zoom.getContext('2d');
+  const radius = 5;
+  const cellSize = 20;
+  zoom.width = (radius * 2 + 1) * cellSize;
+  zoom.height = (radius * 2 + 1) * cellSize;
+
+  for(let dy = -radius; dy <= radius; dy++) {
+    for(let dx = -radius; dx <= radius; dx++) {
+      const sx = issue.x + dx, sy = issue.y + dy;
+      let r = 255, g = 255, b = 255;
+      if(sx >= 0 && sx < dtState.tW && sy >= 0 && sy < dtState.tH) {
+        const i = (sy * dtState.tW + sx) * 4;
+        r = dtState.currentData[i];
+        g = dtState.currentData[i + 1];
+        b = dtState.currentData[i + 2];
+      }
+      zctx.fillStyle = `rgb(${r},${g},${b})`;
+      zctx.fillRect((dx + radius) * cellSize, (dy + radius) * cellSize, cellSize, cellSize);
+    }
+  }
+  // Grid
+  zctx.strokeStyle = 'rgba(0,0,0,0.12)';
+  zctx.lineWidth = 0.5;
+  for(let i = 0; i <= radius * 2 + 1; i++) {
+    zctx.beginPath();
+    zctx.moveTo(i * cellSize, 0);
+    zctx.lineTo(i * cellSize, zoom.height);
+    zctx.stroke();
+    zctx.beginPath();
+    zctx.moveTo(0, i * cellSize);
+    zctx.lineTo(zoom.width, i * cellSize);
+    zctx.stroke();
+  }
+  // Merkezi vurgu (kırmızı kare)
+  zctx.strokeStyle = 'rgba(255, 40, 40, 0.95)';
+  zctx.lineWidth = 2.5;
+  zctx.strokeRect(radius * cellSize, radius * cellSize, cellSize, cellSize);
+}
+
+function rsDetectiveAccept() {
+  const issue = dtState.issues[dtState.currentIndex];
+  if(!issue) return;
+
+  // Uygula
+  const i = (issue.y * dtState.tW + issue.x) * 4;
+  dtState.currentData[i]     = (issue.suggestedKey >> 16) & 0xff;
+  dtState.currentData[i + 1] = (issue.suggestedKey >> 8) & 0xff;
+  dtState.currentData[i + 2] = issue.suggestedKey & 0xff;
+  issue.fixed = true;
+
+  // Canvas'ları güncelle
+  const outCtx = rsState.outCanvas.getContext('2d');
+  const id1 = outCtx.createImageData(dtState.tW, dtState.tH);
+  id1.data.set(dtState.currentData);
+  outCtx.putImageData(id1, 0, 0);
+
+  const id2 = dtState.ctx.createImageData(dtState.tW, dtState.tH);
+  id2.data.set(dtState.currentData);
+  dtState.ctx.putImageData(id2, 0, 0);
+
+  rsDetectiveNext();
+  document.getElementById('rs-det-revert').style.display = 'inline-flex';
+}
+
+function rsDetectiveSkip() {
+  rsDetectiveNext();
+}
+
+function rsDetectiveNext() {
+  if(dtState.currentIndex < dtState.issues.length - 1) {
+    dtState.currentIndex++;
+    rsDetectiveShowCurrent();
+  } else {
+    showToast('Tüm sorunlar gözden geçirildi');
+  }
+}
+
+function rsDetectivePrev() {
+  if(dtState.currentIndex > 0) {
+    dtState.currentIndex--;
+    rsDetectiveShowCurrent();
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   ▲▲▲  PİKSEL DEDEKTİFİ SONU  ▲▲▲
+   ═══════════════════════════════════════════════════════════════ */
+
+
+/* ═══════════════════════════════════════════════════════════════
+   ▼▼▼  RENK-AWARE MASTER SCALER v3.0  ▼▼▼
+   Strateji: Her rengi ayrı katman olarak ele al, orantılı dağıt.
+   7-8 renk kısıtlamasını avantaja çevirir.
+   ═══════════════════════════════════════════════════════════════ */
+
+/* ═══════════════════════════════════════════════════════════════
+   ▼▼▼  GRID FINGERPRINT RESIZER v7.1  ▼▼▼
+
+   v6.0 → v7.0 → v7.1 değişim özeti:
+   - Hücre sınırı YOK → sağ kenar drift'i ortadan kalkar
+     (her hedef piksel için kaynak pozisyonu tam floating-point hesaplanır,
+      Math.round tabanlı kümülatif sapma yok).
+   - YOĞUN parmak izi: her hedef piksel kendi kaynak penceresinin
+     yerel histogramından karar verir — yani aslında tW×tH kadar
+     "mikro parmak izi" alınır.
+   - NADİR RENK KORUMASI: kaynakta global olarak %3'ten az görünen
+     renkler "detay" sayılır (ince damar, kontur, aksan). Merkeze
+     yakın bir detay pikseli varsa mode filtrasyonu onu yutmadan
+     o rengi korur → yaprak damarları kaybolmaz.
+   - Merkez-tercihli mod: eşitlikte kaynak-merkez pikseli kazanır,
+     konumsal sadakat artar.
+
+   [v7.1 ÖNEMLİ DEĞİŞİKLİK] ALAN-AĞIRLIKLI ÖRNEKLEME:
+     Non-integer ölçeklerde (örn. 1024→513, oran 1.996) eski sürüm
+     her kaynak pikseli tam 1 sayıyordu → bazı hedefler 2, bazıları
+     3 kaynak piksel topluyordu → simetrik desende asimetri, elmas
+     kenarında kayma, yaprak damarları arasında eşit olmayan aralık.
+     Yeni sürüm: kaynak pikselin hedef piksel sınırlarıyla çakıştığı
+     GERÇEK ALAN oranını ağırlık olarak kullanıyor (ör. 0.49 · 1.0 ·
+     1.0 · 1.0 · 0.02 → toplam 3.51). Bu sayede renk oranları tam
+     simetrik hesaplanıyor, tam sayı sınır kaymaları yok.
+   ═══════════════════════════════════════════════════════════════ */
+
+function rsColorAwareScale(sData, sW, sH, tW, tH) {
+  console.log('[GridFingerprint v7.1] ' + sW + '×' + sH + ' → ' + tW + '×' + tH);
+
+  // 1. Kaynak anahtarlarını önceden hesapla + global histogram
+  const srcKeys = new Int32Array(sW * sH);
+  const globalHist = new Map();
+  for(let y = 0; y < sH; y++) {
+    for(let x = 0; x < sW; x++) {
+      const i = (y * sW + x) * 4;
+      const key = (sData[i] << 16) | (sData[i+1] << 8) | sData[i+2];
+      srcKeys[y * sW + x] = key;
+      globalHist.set(key, (globalHist.get(key) || 0) + 1);
+    }
+  }
+
+  // 2. Nadir (detay) renkleri tespit et — global oranı %3'ten az olanlar
+  const totalPx = sW * sH;
+  const rareThreshold = 0.03;
+  const rareColors = new Set();
+  globalHist.forEach((count, key) => {
+    if(count / totalPx < rareThreshold) rareColors.add(key);
+  });
+  console.log('  Toplam renk: ' + globalHist.size + ' · Nadir (koruma) renk: ' + rareColors.size);
+
+  // 3. Ölçek oranları
+  const scaleX = sW / tW;
+  const scaleY = sH / tH;
+  const out = new Uint8ClampedArray(tW * tH * 4);
+
+  // 4. Her hedef piksel için ALAN-AĞIRLIKLI örnekleme + nadir renk koruması
+  for(let ty = 0; ty < tH; ty++) {
+    // Bu hedef satırın kaynaktaki SÜREKLİ y-aralığı (fraksiyonel sınırlar)
+    const syF0 = ty * scaleY;
+    const syF1 = (ty + 1) * scaleY;
+    const syLo = Math.max(0, Math.min(sH - 1, Math.floor(syF0)));
+    const syHi = Math.max(syLo, Math.min(sH - 1, Math.ceil(syF1) - 1));
+    // Merkez kaynak satırı (simetri kırılmasını önlemek için tam-merkez)
+    const cy = Math.max(0, Math.min(sH - 1, Math.floor((ty + 0.5) * scaleY)));
+
+    for(let tx = 0; tx < tW; tx++) {
+      const sxF0 = tx * scaleX;
+      const sxF1 = (tx + 1) * scaleX;
+      const sxLo = Math.max(0, Math.min(sW - 1, Math.floor(sxF0)));
+      const sxHi = Math.max(sxLo, Math.min(sW - 1, Math.ceil(sxF1) - 1));
+      const cx = Math.max(0, Math.min(sW - 1, Math.floor((tx + 0.5) * scaleX)));
+
+      const centerKey = srcKeys[cy * sW + cx];
+      let finalKey;
+
+      if(sxHi === sxLo && syHi === syLo) {
+        // 1:1 eşleme (upscaling ya da tam eşleşme) → merkez pikseli aynen kopyala
+        finalKey = centerKey;
+      } else if(rareColors.has(centerKey)) {
+        // Merkez zaten nadir bir detay → doğrudan koru
+        finalKey = centerKey;
+      } else {
+        // Kaynak penceresini tara: ALAN-AĞIRLIKLI toplam + en yakın nadir renk
+        const localWeight = new Map();
+        let rareKey = -1;
+        let rareDistSq = 999999;
+
+        for(let yy = syLo; yy <= syHi; yy++) {
+          // Bu kaynak satırının hedef piksel sınırlarıyla çakışan dikey fraksiyonu
+          const ovYLo = syF0 > yy ? syF0 : yy;
+          const ovYHi = syF1 < (yy + 1) ? syF1 : (yy + 1);
+          const wy = ovYHi - ovYLo;
+          if(wy <= 0) continue;
+
+          const rowOff = yy * sW;
+          for(let xx = sxLo; xx <= sxHi; xx++) {
+            const ovXLo = sxF0 > xx ? sxF0 : xx;
+            const ovXHi = sxF1 < (xx + 1) ? sxF1 : (xx + 1);
+            const wx = ovXHi - ovXLo;
+            if(wx <= 0) continue;
+
+            const w = wx * wy;  // alan ağırlığı (0..1)
+            const k = srcKeys[rowOff + xx];
+            localWeight.set(k, (localWeight.get(k) || 0) + w);
+
+            if(rareColors.has(k)) {
+              const dxP = xx - cx, dyP = yy - cy;
+              const d2 = dxP * dxP + dyP * dyP;
+              if(d2 < rareDistSq) { rareDistSq = d2; rareKey = k; }
+            }
+          }
+        }
+
+        // Nadir renk merkeze yakınsa (≤1 kaynak piksel) → koru
+        if(rareKey !== -1 && rareDistSq <= 1) {
+          finalKey = rareKey;
+        } else {
+          // Merkez-tercihli alan-ağırlıklı mode: center başlangıç ağırlığı
+          let bestKey = centerKey;
+          let bestW = localWeight.get(centerKey) || 0;
+          localWeight.forEach((w, k) => {
+            // Küçük bir epsilon ile kesin olarak daha büyükse değiştir (eşitlikte merkez kazanır)
+            if(w > bestW + 1e-9) { bestW = w; bestKey = k; }
+          });
+          finalKey = bestKey;
+        }
+      }
+
+      const di = (ty * tW + tx) * 4;
+      out[di]     = (finalKey >> 16) & 0xff;
+      out[di + 1] = (finalKey >> 8)  & 0xff;
+      out[di + 2] =  finalKey        & 0xff;
+      out[di + 3] = 255;
+    }
+  }
+
+  // 5. Histogram denetimi (drift raporu)
+  const dstColors = new Map();
+  for(let i = 0; i < out.length; i += 4) {
+    const key = (out[i] << 16) | (out[i+1] << 8) | out[i+2];
+    dstColors.set(key, (dstColors.get(key) || 0) + 1);
+  }
+  console.log('  Renk oranları (kaynak → hedef):');
+  let maxDrift = 0;
+  globalHist.forEach((count, key) => {
+    const srcRatio = count / totalPx;
+    const dstRatio = (dstColors.get(key) || 0) / (tW * tH);
+    const drift = Math.abs(srcRatio - dstRatio) * 100;
+    if(drift > maxDrift) maxDrift = drift;
+    const r = (key >> 16) & 0xff, g = (key >> 8) & 0xff, b = key & 0xff;
+    const isRare = rareColors.has(key) ? ' [nadir]' : '';
+    const warn = drift > 5 ? ' ⚠️' : '';
+    console.log('    RGB(' + r + ',' + g + ',' + b + ')' + isRare + ': %' + (srcRatio*100).toFixed(1) + ' → %' + (dstRatio*100).toFixed(1) + warn);
+  });
+  console.log('  Max drift: %' + maxDrift.toFixed(1));
+
+  return out;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   ▼▼▼  RENK DEDEKTİFİ (Piksel Dedektifi Üst Seviye)  ▼▼▼
+   Ölçekleme sonrası renk oranlarını kontrol edip düzeltir.
+   ═══════════════════════════════════════════════════════════════ */
+
+function rsColorDetective(sData, w, h, expectedColors) {
+  // expectedColors: Map<key, expectedCount>
+  const actualCounts = new Map();
+  for(let i = 0; i < sData.length; i += 4) {
+    const key = (sData[i] << 16) | (sData[i+1] << 8) | sData[i+2];
+    actualCounts.set(key, (actualCounts.get(key) || 0) + 1);
+  }
+
+  console.log('[ColorDetective] Renk oranı kontrolü:');
+  let issues = 0;
+  expectedColors.forEach((expected, key) => {
+    const actual = actualCounts.get(key) || 0;
+    const diff = Math.abs(actual - expected);
+    const diffPct = diff / expected * 100;
+    if(diffPct > 5) { // %5'ten fazla sapma
+      console.log('  ⚠️ RGB(' + ((key>>16)&0xff) + ',' + ((key>>8)&0xff) + ',' + (key&0xff) + '): beklenen=' + expected + ', gerçek=' + actual + ', sapma=%' + diffPct.toFixed(1));
+      issues++;
+    }
+  });
+
+  if(issues === 0) {
+    console.log('  ✅ Tüm renk oranları korunmuş.');
+  }
+
+  return issues;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   ▼▼▼  DİĞER STRATEJİLER (Korunur)  ▼▼▼
+   ═══════════════════════════════════════════════════════════════ */
+
+function rsTileScale(sData, sW, sH, tW, tH, periodX, periodY) {
+  const out = new Uint8ClampedArray(tW * tH * 4);
+  const px = periodX || 64;
+  const py = periodY || px;
+  const tilesX = Math.max(1, Math.floor(tW / px));
+  const tilesY = Math.max(1, Math.floor(tH / py));
+  const tileAreaW = tilesX * px;
+  const tileAreaH = tilesY * py;
+  const marginX = tW - tileAreaW;
+  const marginY = tH - tileAreaH;
+  const offX = Math.floor(marginX / 2);
+  const offY = Math.floor(marginY / 2);
+
+  for(let ty = 0; ty < tH; ty++) {
+    for(let tx = 0; tx < tW; tx++) {
+      const di = (ty * tW + tx) * 4;
+      let sx, sy;
+      if(tx < offX || tx >= offX + tileAreaW || ty < offY || ty >= offY + tileAreaH) {
+        sx = Math.min(sW - 1, Math.max(0, tx < offX ? tx : tx - offX - tileAreaW + sW - 1));
+        sy = Math.min(sH - 1, Math.max(0, ty < offY ? ty : ty - offY - tileAreaH + sH - 1));
+      } else {
+        const tileCol = Math.floor((tx - offX) / px);
+        const tileRow = Math.floor((ty - offY) / py);
+        const srcTileX = (tileCol * px) % sW;
+        const srcTileY = (tileRow * py) % sH;
+        sx = (srcTileX + (tx - offX) % px) % sW;
+        sy = (srcTileY + (ty - offY) % py) % sH;
+      }
+      const si = (sy * sW + sx) * 4;
+      out[di] = sData[si]; out[di+1] = sData[si+1]; out[di+2] = sData[si+2]; out[di+3] = 255;
+    }
+  }
+  return out;
+}
+
+function rsOrganicScale(sData, sW, sH, tW, tH) {
+  const out = new Uint8ClampedArray(tW * tH * 4);
+  const scaleX = tW / sW;
+  const scaleY = tH / sH;
+  const keyAt = (x, y) => {
+    if(x < 0 || x >= sW || y < 0 || y >= sH) return -1;
+    const i = (y * sW + x) * 4;
+    return (sData[i] << 16) | (sData[i+1] << 8) | sData[i+2];
+  };
+  const edgeMap = new Uint8Array(sW * sH);
+  for(let y = 1; y < sH - 1; y++) {
+    for(let x = 1; x < sW - 1; x++) {
+      const c = keyAt(x, y);
+      let diff = 0;
+      for(let dy = -1; dy <= 1; dy++) {
+        for(let dx = -1; dx <= 1; dx++) {
+          if(dx === 0 && dy === 0) continue;
+          if(keyAt(x+dx, y+dy) !== c) diff++;
+        }
+      }
+      if(diff >= 3) edgeMap[y * sW + x] = 1;
+    }
+  }
+  const tEdge = new Uint8Array(tW * tH);
+  const tColor = new Uint32Array(tW * tH);
+  for(let y = 0; y < sH; y++) {
+    for(let x = 0; x < sW; x++) {
+      if(!edgeMap[y * sW + x]) continue;
+      const tx = Math.min(tW - 1, Math.round(x * scaleX));
+      const ty = Math.min(tH - 1, Math.round(y * scaleY));
+      const ti = ty * tW + tx;
+      tEdge[ti] = 1;
+      const si = (y * sW + x) * 4;
+      tColor[ti] = (sData[si] << 16) | (sData[si+1] << 8) | sData[si+2];
+    }
+  }
+  for(let ty = 0; ty < tH; ty++) {
+    for(let tx = 0; tx < tW; tx++) {
+      const di = (ty * tW + tx) * 4;
+      if(tEdge[ty * tW + tx]) {
+        const c = tColor[ty * tW + tx];
+        out[di] = (c >> 16) & 0xff; out[di+1] = (c >> 8) & 0xff; out[di+2] = c & 0xff;
+      } else {
+        const sx = Math.min(sW - 1, Math.round(tx / scaleX));
+        const sy = Math.min(sH - 1, Math.round(ty / scaleY));
+        const si = (sy * sW + sx) * 4;
+        out[di] = sData[si]; out[di+1] = sData[si+1]; out[di+2] = sData[si+2];
+      }
+      out[di+3] = 255;
+    }
+  }
+  return out;
+}
+
+function rsTextureScale(sData, sW, sH, tW, tH) {
+  const out = new Uint8ClampedArray(tW * tH * 4);
+  for(let ty = 0; ty < tH; ty++) {
+    for(let tx = 0; tx < tW; tx++) {
+      const di = (ty * tW + tx) * 4;
+      const sx = tx * sW / tW;
+      const sy = ty * sH / tH;
+      const x0 = Math.floor(sx), y0 = Math.floor(sy);
+      const x1 = Math.min(sW - 1, x0 + 1);
+      const y1 = Math.min(sH - 1, y0 + 1);
+      const fx = sx - x0, fy = sy - y0;
+      const scores = new Map();
+      for(const [py, wy] of [[y0, 1-fy], [y1, fy]]) {
+        for(const [px, wx] of [[x0, 1-fx], [x1, fx]]) {
+          const si = (py * sW + px) * 4;
+          const key = (sData[si] << 16) | (sData[si+1] << 8) | sData[si+2];
+          const w = wx * wy;
+          scores.set(key, (scores.get(key) || 0) + w);
+        }
+      }
+      let bestKey = 0, bestWeight = 0;
+      scores.forEach((w, k) => { if(w > bestWeight) { bestWeight = w; bestKey = k; } });
+      if(bestWeight > 0.75) {
+        out[di] = (bestKey >> 16) & 0xff; out[di+1] = (bestKey >> 8) & 0xff; out[di+2] = bestKey & 0xff;
+      } else {
+        const si = (y0 * sW + x0) * 4;
+        out[di] = sData[si]; out[di+1] = sData[si+1]; out[di+2] = sData[si+2];
+      }
+      out[di+3] = 255;
+    }
+  }
+  return out;
+}
+
+function rsIntelligentScale(srcImageData, tW, tH) {
+  const sW = srcImageData.width;
+  const sH = srcImageData.height;
+  const sData = srcImageData.data;
+  console.log('[IntelligentScale] ' + sW + 'x' + sH + ' -> ' + tW + 'x' + tH);
+  const uniqueColors = new Set();
+  for(let i = 0; i < sData.length; i += 4) {
+    uniqueColors.add((sData[i] << 16) | (sData[i+1] << 8) | sData[i+2]);
+  }
+  const numColors = uniqueColors.size;
+  let edgeCount = 0;
+  const keyAt = (x, y) => {
+    if(x < 0 || x >= sW || y < 0 || y >= sH) return -1;
+    const i = (y * sW + x) * 4;
+    return (sData[i] << 16) | (sData[i+1] << 8) | sData[i+2];
+  };
+  for(let y = 1; y < sH - 1; y += 4) {
+    for(let x = 1; x < sW - 1; x += 4) {
+      const c = keyAt(x, y);
+      if(keyAt(x+1,y) !== c || keyAt(x,y+1) !== c) edgeCount++;
+    }
+  }
+  const edgeDensity = edgeCount / ((sW/4) * (sH/4));
+  console.log('  Renk sayısı: ' + numColors + ', Kenar yoğunluğu: ' + edgeDensity.toFixed(3));
+  if(numColors <= 12 && edgeDensity < 0.15) {
+    console.log('  -> GEOMETRIK/CLASSIC');
+    const period = Math.round(Math.min(sW, sH) / 4);
+    return rsTileScale(sData, sW, sH, tW, tH, period, period);
+  } else if(edgeDensity > 0.35) {
+    console.log('  -> ORGANIC/KAVISLI');
+    return rsOrganicScale(sData, sW, sH, tW, tH);
+  } else {
+    console.log('  -> DETAYLI/DOKULU');
+    return rsTextureScale(sData, sW, sH, tW, tH);
+  }
+}
+</script>
+</body>
+</html>
